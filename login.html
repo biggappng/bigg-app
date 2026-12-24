@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big G App - Login</title>
+<style>
+body{font-family:Arial,sans-serif;background:#046a38;margin:0;padding:20px}
+.box{background:#fff;max-width:400px;margin:40px auto;padding:25px;border-radius:16px}
+h1{color:#046a38;text-align:center}
+input{width:100%;padding:14px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:10px;font-size:16px}
+button{width:100%;padding:14px;background:#046a38;color:#fff;border:0;border-radius:10px;font-size:17px;font-weight:bold}
+p{text-align:center}
+a{color:#046a38;font-weight:bold;cursor:pointer}
+#msg{text-align:center;color:red}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Big G App</h1>
+<h2 id="title">Login</h2>
+<input id="name" placeholder="Your name" style="display:none">
+<input id="phone" type="tel" placeholder="Phone number">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="go()" id="btn">Login</button>
+<p id="msg"></p>
+<p id="switch">New here? <a onclick="toggle()">Create account</a></p>
+</div>
+<script>
+let signup=false;
+function toggle(){
+signup=!signup;
+document.getElementById('title').textContent=signup?'Create Account':'Login';
+document.getElementById('btn').textContent=signup?'Sign Up':'Login';
+document.getElementById('name').style.display=signup?'block':'none';
+document.getElementById('switch').innerHTML=signup?'Already have account? <a onclick="toggle()">Login</a>':'New here? <a onclick="toggle()">Create account</a>';
+}
+function go(){
+let phone=document.getElementById('phone').value.trim();
+let pass=document.getElementById('pass').value;
+let name=document.getElementById('name').value.trim();
+let msg=document.getElementById('msg');
+if(phone.length<11||pass.length<4){msg.textContent='Enter correct phone and password';return;}
+if(signup){
+if(!name){msg.textContent='Enter your name';return;}
+localStorage.setItem('biggUser',JSON.stringify({name,phone,pass}));
+msg.style.color='green';msg.textContent='Account created! Now login.';
+toggle();
+}else{
+let u=JSON.parse(localStorage.getItem('biggUser')||'null');
+if(u&&u.phone===phone&&u.pass===pass){
+localStorage.setItem('biggLoggedIn',u.name);
+location.href='index.html';
+}else{msg.textContent='Wrong phone or password. Create account first.';}
+}
+}
+</script>
+</body>
+</html>
