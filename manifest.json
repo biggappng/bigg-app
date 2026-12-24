@@ -1,0 +1,16 @@
+{
+  "name": "Big G App",
+  "short_name": "Big G App",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#046a38",
+  "theme_color": "#046a38",
+  "icons": [
+    {
+      "src": "IMG-20261224-WA3873.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
