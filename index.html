@@ -1,11 +1,69 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Big G App</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f7f8f5;padding:20px 16px 90px;color:#111}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:28px;font-weight:bold;color:#046a38}
+.logo span{color:#d4a017;font-size:14px;display:block;letter-spacing:4px}
+.welcome{font-size:14px}.welcome b{font-size:20px;display:block}
+.wallet{margin-top:22px;background:linear-gradient(135deg,#034d2e,#07824a);color:white;border-radius:22px;padding:24px}
+.wallet small{opacity:.9}.wallet h1{font-size:38px;margin:8px 0}
+.add{background:#f5b921;border:0;padding:13px 22px;border-radius:30px;font-weight:bold;float:right}
+.phone{border:1px solid #ffffff88;padding:10px 14px;border-radius:30px;display:inline-block;margin-top:18px}
+.services{background:white;border-radius:22px;padding:20px 10px;margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:8px}
+.icon{width:58px;height:58px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:26px;background:#e6f5ec}
+.services b{display:block;margin-top:8px;font-size:14px}.services small{color:#666}
+h2{margin:26px 0 14px}
+.networks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:white;border-radius:18px;padding:18px}
+.card b{font-size:18px}.card p{color:#666;margin-top:4px}
+.mtn{color:#b58900}.airtel{color:#e40000}.glo{color:#07824a}
+.invite{margin-top:22px;background:linear-gradient(135deg,#034d2e,#07824a);color:white;border-radius:20px;padding:22px}
+.invite span{color:#f5b921;font-size:26px;font-weight:bold}
+.invite button{background:#f5b921;border:0;padding:12px 18px;border-radius:30px;font-weight:bold;margin-top:14px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:14px 0;font-size:12px;text-align:center}
+.nav b{color:#046a38}
+</style>
 </head>
-<body style="font-family: Arial; text-align: center; padding: 40px;">
-<h1>Welcome to Big G App</h1>
-<p>Official Big G app is coming soon.</p>
+<body>
+<div class="top">
+<div class="logo">👑 G Big G <span>APP</span></div>
+<div class="welcome">Good evening 👋<b>Welcome back!</b></div>
+<div>🔔 👤</div>
+</div>
+<div class="wallet">
+<small>Wallet Balance 👁️</small>
+<h1>₦12,450.00</h1>
+<p>≈ $8.20</p>
+<span class="phone">📞 0803 456 7890</span>
+<button class="add">+ Add Money</button>
+<div style="clear:both"></div>
+</div>
+<div class="services">
+<div><div class="icon">📶</div><b>Data</b><small>Buy Data</small></div>
+<div><div class="icon">📱</div><b>Airtime</b><small>Top Up</small></div>
+<div><div class="icon">📺</div><b>TV</b><small>DSTV • GOTV</small></div>
+<div><div class="icon">⚡</div><b>Electricity</b><small>Pay Bills</small></div>
+</div>
+<h2>Buy Airtime & Data</h2>
+<div class="networks">
+<div class="card"><b class="mtn">MTN</b><p>Data & Airtime ›</p></div>
+<div class="card"><b class="airtel">Airtel</b><p>Data & Airtime ›</p></div>
+<div class="card"><b class="glo">Glo</b><p>Data & Airtime ›</p></div>
+<div class="card"><b>9mobile</b><p>Data & Airtime ›</p></div>
+</div>
+<div class="invite">
+<h3>Invite a Friend,<br><span>Get ₦50</span></h3>
+<p>Earn ₦50 for every friend who joins Big G App.</p>
+<button>Invite Now ›</button>
+</div>
+<div class="nav">
+<div><b>🏠<br>Home</b></div><div>🔄<br>Transactions</div><div>⚡<br>Quick</div><div>🎁<br>Rewards</div><div>👤<br>Profile</div>
+</div>
 </body>
 </html>
