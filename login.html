@@ -1,59 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Big G App - Login</title>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big G App</title><link rel="icon" href="IMG-20261224-WA3873.jpg">
+<meta name="theme-color" content="#046a38"><link rel="manifest" href="manifest.json">
 <style>
-body{font-family:Arial,sans-serif;background:#046a38;margin:0;padding:20px}
-.box{background:#fff;max-width:400px;margin:40px auto;padding:25px;border-radius:16px}
-h1{color:#046a38;text-align:center}
-input{width:100%;padding:14px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:10px;font-size:16px}
-button{width:100%;padding:14px;background:#046a38;color:#fff;border:0;border-radius:10px;font-size:17px;font-weight:bold}
-p{text-align:center}
-a{color:#046a38;font-weight:bold;cursor:pointer}
-#msg{text-align:center;color:red}
-</style>
-</head>
-<body>
-<div class="box">
-<h1>Big G App</h1>
-<h2 id="title">Login</h2>
-<input id="name" placeholder="Your name" style="display:none">
-<input id="phone" type="tel" placeholder="Phone number">
-<input id="pass" type="password" placeholder="Password">
-<button onclick="go()" id="btn">Login</button>
-<p id="msg"></p>
-<p id="switch">New here? <a onclick="toggle()">Create account</a></p>
-</div>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f7f8f5;padding:20px 16px 90px;color:#111}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:28px;font-weight:bold;color:#046a38}.logo span{color:#d4a017;font-size:14px;display:block;letter-spacing:4px}
+.welcome{font-size:14px}.welcome b{font-size:20px;display:block}
+.wallet{margin-top:22px;background:linear-gradient(135deg,#034d2e,#07824a);color:white;border-radius:22px;padding:24px}
+.wallet h1{font-size:38px;margin:8px 0}
+.add{background:#f5b921;border:0;padding:13px 22px;border-radius:30px;font-weight:bold;float:right}
+.services{background:white;border-radius:22px;padding:20px 10px;margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:8px}
+.icon{width:58px;height:58px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:26px;background:#e6f5ec}
+.services b{display:block;margin-top:8px;font-size:14px}.services small{color:#666}
+h2{margin:26px 0 14px}.networks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:white;border-radius:18px;padding:18px}.card p{color:#666;margin-top:4px}
+.mtn{color:#b58900}.airtel{color:#e40000}.glo{color:#07824a}
+.invite{margin-top:22px;background:linear-gradient(135deg,#034d2e,#07824a);color:white;border-radius:20px;padding:22px}
+.invite span{color:#f5b921;font-size:26px;font-weight:bold}
+.invite button{background:#f5b921;border:0;padding:12px 18px;border-radius:30px;font-weight:bold;margin-top:14px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:14px 0;font-size:12px;text-align:center}
+.nav b{color:#046a38}
+</style></head><body>
+<div class="top"><div class="logo">👑 G Big G <span>APP</span></div>
+<div class="welcome">Welcome 👋<b id="userName">User</b></div><div>🔔 👤</div></div>
+<div class="wallet"><small>Wallet Balance 👁️</small><h1 id="balance">₦0.00</h1>
+<button class="add">+ Add Money</button><div style="clear:both"></div></div>
+<div class="services">
+<div><div class="icon">📶</div><b>Data</b><small>Buy Data</small></div>
+<div><div class="icon">📱</div><b>Airtime</b><small>Top Up</small></div>
+<div><div class="icon">📺</div><b>TV</b><small>DSTV • GOTV</small></div>
+<div><div class="icon">⚡</div><b>Electricity</b><small>Pay Bills</small></div></div>
+<h2>Buy Airtime & Data</h2>
+<div class="networks">
+<div class="card"><b class="mtn">MTN</b><p>Data & Airtime ›</p></div>
+<div class="card"><b class="airtel">Airtel</b><p>Data & Airtime ›</p></div>
+<div class="card"><b class="glo">Glo</b><p>Data & Airtime ›</p></div>
+<div class="card"><b>9mobile</b><p>Data & Airtime ›</p></div></div>
+<div class="invite"><h3>Invite a Friend,<br><span>Get ₦50</span></h3>
+<p>Earn ₦50 for every friend who joins Big G App.</p><button>Invite Now ›</button></div>
+<div class="nav"><div><b>🏠<br>Home</b></div><div>🔄<br>Transactions</div><div>⚡<br>Quick</div><div>🎁<br>Rewards</div>
+<div onclick="signOut()">🚪<br>Sign Out</div></div>
 <script>
-let signup=false;
-function toggle(){
-signup=!signup;
-document.getElementById('title').textContent=signup?'Create Account':'Login';
-document.getElementById('btn').textContent=signup?'Sign Up':'Login';
-document.getElementById('name').style.display=signup?'block':'none';
-document.getElementById('switch').innerHTML=signup?'Already have account? <a onclick="toggle()">Login</a>':'New here? <a onclick="toggle()">Create account</a>';
-}
-function go(){
-let phone=document.getElementById('phone').value.trim();
-let pass=document.getElementById('pass').value;
-let name=document.getElementById('name').value.trim();
-let msg=document.getElementById('msg');
-if(phone.length<11||pass.length<4){msg.textContent='Enter correct phone and password';return;}
-if(signup){
-if(!name){msg.textContent='Enter your name';return;}
-localStorage.setItem('biggUser',JSON.stringify({name,phone,pass}));
-msg.style.color='green';msg.textContent='Account created! Now login.';
-toggle();
-}else{
-let u=JSON.parse(localStorage.getItem('biggUser')||'null');
-if(u&&u.phone===phone&&u.pass===pass){
-localStorage.setItem('biggLoggedIn',u.name);
-location.href='index.html';
-}else{msg.textContent='Wrong phone or password. Create account first.';}
-}
-}
-</script>
-</body>
-</html>
+const user=JSON.parse(localStorage.getItem("bigg_user")||"null");
+if(!user) location.href="index.html";
+else{userName.textContent=user.name;balance.textContent="₦"+Number(user.balance||0).toLocaleString(undefined,{minimumFractionDigits:2});}
+function signOut(){localStorage.removeItem("bigg_user");location.href="index.html";}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script></body></html>
