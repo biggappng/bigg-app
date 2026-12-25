@@ -49,4 +49,92 @@ if(!user) location.href="index.html";
 else{userName.textContent=user.name;balance.textContent="₦"+Number(user.balance||0).toLocaleString(undefined,{minimumFractionDigits:2});}
 function signOut(){localStorage.removeItem("bigg_user");location.href="index.html";}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+const MELE_PLANS=[
+{id:629,network:"9MOBILE",name:"500MB",validity:"30 Days",price:250,type:"CORPORATE GIFTING"},
+{id:630,network:"9MOBILE",name:"1GB",validity:"30 Days",price:490,type:"CORPORATE GIFTING"},
+{id:631,network:"9MOBILE",name:"1.5GB",validity:"30 Days",price:740,type:"SME"},
+{id:632,network:"9MOBILE",name:"2GB",validity:"30 Days",price:980,type:"CORPORATE GIFTING"},
+{id:633,network:"9MOBILE",name:"3GB",validity:"30 Days",price:1480,type:"CORPORATE GIFTING"},
+{id:634,network:"9MOBILE",name:"4GB",validity:"30 Days",price:1980,type:"SME"},
+{id:635,network:"9MOBILE",name:"5GB",validity:"30 Days",price:2480,type:"CORPORATE GIFTING"},
+{id:636,network:"9MOBILE",name:"10GB",validity:"30 Days",price:4850,type:"CORPORATE GIFTING"},
+{id:637,network:"AIRTEL",name:"300MB",validity:"7 Days",price:240,type:"CORPORATE GIFTING"},
+{id:638,network:"AIRTEL",name:"500MB",validity:"7 Days",price:350,type:"CORPORATE GIFTING"},
+{id:573,network:"AIRTEL",name:"1.5GB Social Bundle",validity:"Social 7 Days",price:500,type:"Gifting"},
+{id:624,network:"AIRTEL",name:"HOT 1.5GB",validity:"1 Day",price:480,type:"SME"},
+{id:454,network:"AIRTEL",name:"2GB",validity:"2 Days",price:600,type:"SME"},
+{id:639,network:"AIRTEL",name:"1GB",validity:"30 Days",price:580,type:"CORPORATE GIFTING"},
+{id:628,network:"AIRTEL",name:"1.5GB",validity:"7 Days",price:650,type:"SME"},
+{id:640,network:"AIRTEL",name:"2GB",validity:"30 Days",price:1150,type:"CORPORATE GIFTING"},
+{id:574,network:"AIRTEL",name:"2GB",validity:"30 Days",price:1500,type:"Gifting"},
+{id:641,network:"AIRTEL",name:"3GB",validity:"30 Days",price:1700,type:"CORPORATE GIFTING"},
+{id:455,network:"AIRTEL",name:"5GB",validity:"7 Days",price:1700,type:"SME"},
+{id:575,network:"AIRTEL",name:"3GB",validity:"30 Days",price:2000,type:"Gifting"},
+{id:622,network:"AIRTEL",name:"4GB",validity:"30 Days",price:2490,type:"SME"},
+{id:577,network:"AIRTEL",name:"6GB",validity:"7 Days",price:2500,type:"Gifting"},
+{id:627,network:"AIRTEL",name:"8GB",validity:"7 Days",price:2500,type:"SME"},
+{id:642,network:"AIRTEL",name:"5GB",validity:"30 Days",price:2650,type:"CORPORATE GIFTING"},
+{id:593,network:"AIRTEL",name:"8GB",validity:"30 Days",price:3500,type:"Gifting"},
+{id:578,network:"AIRTEL",name:"10GB",validity:"7 Days",price:3500,type:"Gifting"},
+{id:449,network:"AIRTEL",name:"10GB",validity:"30 Days",price:3600,type:"SME"},
+{id:579,network:"AIRTEL",name:"10GB",validity:"30 Days",price:4000,type:"Gifting"},
+{id:643,network:"AIRTEL",name:"10GB",validity:"30 Days",price:4400,type:"CORPORATE GIFTING"},
+{id:594,network:"AIRTEL",name:"18GB",validity:"7 Days",price:5500,type:"SME"},
+{id:644,network:"AIRTEL",name:"15GB",validity:"30 Days",price:6850,type:"CORPORATE GIFTING"},
+{id:479,network:"AIRTEL",name:"25GB",validity:"30 Days",price:8000,type:"Gifting"},
+{id:645,network:"AIRTEL",name:"20GB",validity:"30 Days",price:8900,type:"CORPORATE GIFTING"},
+{id:596,network:"GLO",name:"500MB",validity:"30 Days",price:250,type:"CORPORATE GIFTING"},
+{id:597,network:"GLO",name:"1GB",validity:"30 Days",price:399,type:"CORPORATE GIFTING"},
+{id:598,network:"GLO",name:"2GB",validity:"30 Days",price:820,type:"CORPORATE GIFTING"},
+{id:599,network:"GLO",name:"3GB",validity:"30 Days",price:1200,type:"CORPORATE GIFTING"},
+{id:600,network:"GLO",name:"5GB",validity:"30 Days",price:1980,type:"CORPORATE GIFTING"},
+{id:601,network:"GLO",name:"10GB",validity:"30 Days",price:4200,type:"CORPORATE GIFTING"},
+{id:553,network:"MTN",name:"110MB",validity:"1 Day",price:110,type:"Gifting"},
+{id:543,network:"MTN",name:"500MB",validity:"30 Days",price:299,type:"SME"},
+{id:530,network:"MTN",name:"1GB",validity:"7 Days",price:450,type:"SME"},
+{id:604,network:"MTN",name:"1GB",validity:"30 Days",price:500,type:"SME"},
+{id:558,network:"MTN",name:"1.5GB",validity:"2 Days",price:600,type:"Gifting"},
+{id:561,network:"MTN",name:"2.5GB",validity:"1 Day",price:750,type:"Gifting"},
+{id:531,network:"MTN",name:"2GB",validity:"7 Days",price:899,type:"SME"},
+{id:563,network:"MTN",name:"2.5GB",validity:"2 Days",price:900,type:"Gifting"},
+{id:564,network:"MTN",name:"1.5GB",validity:"7 Days",price:1000,type:"Gifting"},
+{id:565,network:"MTN",name:"3.2GB",validity:"2 Days",price:1000,type:"Gifting"},
+{id:539,network:"MTN",name:"3GB",validity:"7 Days",price:1399,type:"SME"},
+{id:607,network:"MTN",name:"HOT 5GB",validity:"2 Days",price:1300,type:"SME"},
+{id:460,network:"MTN",name:"5GB",validity:"30 Days",price:2200,type:"SME"},
+{id:567,network:"MTN",name:"6GB",validity:"7 Days",price:2500,type:"Gifting"},
+{id:569,network:"MTN",name:"11GB",validity:"7 Days",price:3430,type:"Gifting"},
+{id:614,network:"MTN",name:"11GB",validity:"7 Days",price:3450,type:"GIFTING"},
+{id:568,network:"MTN",name:"7GB",validity:"30 Days",price:3500,type:"Gifting"},
+{id:541,network:"MTN",name:"10GB",validity:"30 Days",price:4450,type:"Gifting"},
+{id:615,network:"MTN",name:"Always ON 18.6GB",validity:"30 Days",price:5500,type:"SME2"},
+{id:550,network:"MTN",name:"20GB",validity:"7 Days",price:5500,type:"Gifting"},
+{id:617,network:"MTN",name:"20GB",validity:"30 Days",price:7200,type:"SME"},
+{id:616,network:"MTN",name:"Always ON 45GB",validity:"30 Days",price:9000,type:"SME2"},
+{id:608,network:"MTN",name:"60GB",validity:"30 Days",price:14800,type:"GIFTING"},
+{id:536,network:"MTN",name:"75GB",validity:"30 Days",price:18500,type:"Gifting"},
+{id:524,network:"MTN",name:"90GB",validity:"60 Days",price:27000,type:"Gifting"},
+{id:609,network:"MTN",name:"120GB",validity:"30 Days",price:27000,type:"GIFTING"},
+{id:610,network:"MTN",name:"450GB",validity:"90 Days",price:88000,type:"GIFTING"},
+{id:538,network:"MTN",name:"800GB",validity:"365 Days",price:125000,type:"Gifting"},
+{id:611,network:"MTN",name:"1500GB",validity:"365 Days",price:223000,type:"GIFTING"}
+];
+const plansBox=document.createElement("div");
+plansBox.style.cssText="padding:16px 16px 90px";
+document.querySelector(".invite").before(plansBox);
+function showPlans(network){
+  plansBox.innerHTML="<h2>"+network+" Data Plans</h2>"+
+  MELE_PLANS.filter(p=>p.network===network).map(p=>
+  `<div onclick="selectPlan(${p.id})" style="background:#fff;border:1px solid #ddd;border-radius:12px;padding:14px;margin:10px 0">
+  <b>${p.name}</b> - ₦${p.price.toLocaleString()}<br>
+  <small>${p.validity} • ${p.type}</small></div>`).join("");
+  plansBox.scrollIntoView({behavior:"smooth"});
+}
+function selectPlan(id){
+  const p=MELE_PLANS.find(x=>x.id===id);
+  alert(p.network+" "+p.name+"\n₦"+p.price+"\nPlan ID: "+p.id);
+}
+["MTN","AIRTEL","GLO","9MOBILE"].forEach((n,i)=>{
+  document.querySelectorAll(".networks .card")[i].onclick=()=>showPlans(n);
+});
 </script></body></html>
