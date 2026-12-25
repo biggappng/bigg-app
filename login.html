@@ -132,9 +132,9 @@ function showPlans(network){
 }
 function selectPlan(id){
   const p=MELE_PLANS.find(x=>x.id===id);
-  alert(p.network+" "+p.name+"\n₦"+p.price+"\nPlan ID: "+p.id);
+  buyData(p.id, p.network+" "+p.name, p.price);}
 }
 ["MTN","AIRTEL","GLO","9MOBILE"].forEach((n,i)=>{
   document.querySelectorAll(".networks .card")[i].onclick=()=>showPlans(n);
 });
-</script></body></html>
+async function buyData(planId,planName,price){let phone=prompt("Enter phone number for "+planName+" (₦"+price+")");if(!phone)return;phone=phone.trim();if(!/^0[789][01]\d{8}$/.test(phone)){alert("Invalid phone number");return;}if(!confirm("Buy "+planName+" for "+phone+" at ₦"+price+"?"))return;alert("Processing... Plan ID: "+planId+"\nPhone: "+phone);}</script></body></html>
