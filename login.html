@@ -137,4 +137,21 @@ function selectPlan(id){
 ["MTN","AIRTEL","GLO","9MOBILE"].forEach((n,i)=>{
   document.querySelectorAll(".networks .card")[i].onclick=()=>showPlans(n);
 });
-</script><script>function buyData(id,name,price){alert(name+" - N"+price)}</script></body></html>
+async function buyData(id,name,price){
+  const phone = prompt("Enter phone number for "+name);
+  if(!phone) return;
+  let user = JSON.parse(localStorage.getItem("user")||"null");
+  let email = user?.email || prompt("Enter your account email");
+  if(!email) return;
+  let networkName = Object.keys(MELE_PLANS).find(n=>MELE_PLANS[n].some(p=>p.id===id));
+  const codes = {MTN:1,AIRTEL:2,GLO:3,"9MOBILE":4};
+  let network = codes[networkName] || 1;
+  if(!confirm("Buy "+name+" for "+phone+" at ₦"+price+"?")) return;
+  alert("Processing...");
+  try{
+    const r = await fetch(API+"/buy-data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,network,plan:id,phone,amount:price})});
+    const d = await r.json();
+    if(d.success){ alert("Success! Data sent to "+phone+"\nNew balance: ₦"+d.balance); if(user){user.balance=d.balance;localStorage.setItem("user",JSON.stringify(user));} }
+    else alert("Failed: "+(d.error||"Unknown error"));
+  }catch(e){ alert("Network error"); }
+  }
