@@ -138,4 +138,4 @@ function selectPlan(id){
   document.querySelectorAll(".networks .card")[i].onclick=()=>showPlans(n);
 });
 async function buyData(planId,planName,price){let phone=prompt("Enter phone number for "+planName+" (₦"+price+")");if(!phone)return;phone=phone.trim();if(!/^0[789][01]\d{8}$/.test(phone)){alert("Invalid phone number");return;}if(!confirm("Buy "+planName+" for "+phone+" at ₦"+price+"?"))return;alert("Processing... Plan ID: "+planId+"\nPhone: "+phone);}</script></body></html>
-</script></body></html>
+
