@@ -24,28 +24,29 @@ input{width:100%;padding:16px;margin:8px 0 16px;border:1px solid #ddd;border-rad
 <div class="card">
 <div class="tabs"><button id="loginTab" class="active" onclick="show('login')">Login</button>
 <button id="regTab" onclick="show('register')">Register</button></div>
-<div id="nameBox" class="hide"><label>Full Name</label><input id="name" placeholder="Your name"></div>
-<label>Email</label><input id="email" type="email" placeholder="you@email.com">
-<label>Password</label><input id="password" type="password" placeholder="Password">
+<div id="nameBox" class="hide"><label>Full Name</label><input id="fullName" placeholder="Your name"></div>
+<label>Email</label><input id="emailInput" type="email" placeholder="you@email.com">
+<label>Password</label><input id="passwordInput" type="password" placeholder="Password">
 <button class="main" id="btn" onclick="submitForm()">Login</button>
 <div id="msg"></div></div>
 <script>
 const API="https://biggdata-api.biggsupport.workers.dev";
 let mode="login";
+const $=id=>document.getElementById(id);
 if(localStorage.getItem("bigg_user")) location.href="login.html";
-function show(m){mode=m;nameBox.classList.toggle("hide",m=="login");
-loginTab.classList.toggle("active",m=="login");regTab.classList.toggle("active",m=="register");
-btn.textContent=m=="login"?"Login":"Create Account";msg.textContent="";}
+function show(m){mode=m;$("nameBox").classList.toggle("hide",m=="login");
+$("loginTab").classList.toggle("active",m=="login");$("regTab").classList.toggle("active",m=="register");
+$("btn").textContent=m=="login"?"Login":"Create Account";$("msg").textContent="";}
 async function submitForm(){
-msg.style.color="#046a38";msg.textContent="Please wait...";
+$("msg").style.color="#046a38";$("msg").textContent="Please wait...";
 try{
 const r=await fetch(API+"/"+mode,{method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({name:name.value.trim(),email:email.value.trim(),password:password.value})});
+body:JSON.stringify({name:$("fullName").value.trim(),email:$("emailInput").value.trim(),password:$("passwordInput").value})});
 const d=await r.json();
 if(!r.ok) throw new Error(d.error||"Something went wrong");
 localStorage.setItem("bigg_user",JSON.stringify(d.user));
 location.href="login.html";
-}catch(e){msg.style.color="#c00";msg.textContent=e.message;}
+}catch(e){$("msg").style.color="#c00";$("msg").textContent=e.message;}
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script></body></html>
