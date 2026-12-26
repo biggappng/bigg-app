@@ -137,7 +137,7 @@ buyData(p.id,p.network+" "+p.name,p.price);
 ["MTN","AIRTEL","GLO","9MOBILE"].forEach((n,i)=>{
 document.querySelectorAll(".networks .card")[i].onclick=()=>showPlans(n);
 });document.querySelectorAll(".networks .card").forEach((c,i)=>c.onclick=()=>location.href="buy-data.html?network="+["MTN","AIRTEL","GLO","9MOBILE"][i]);
-document.querySelector(".services>div").onclick=()=>location.href="buy-data.html";
+document.querySelector(".services>div").onclick=()=>location.href="buy-data.html";document.querySelectorAll(".services>div")[1].onclick=()=>location.href="buy-airtime.html";
 async function buyData(id,name,price){
 const phone=prompt("Enter phone number for "+name);
 if(!phone) return;
