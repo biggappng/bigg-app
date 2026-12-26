@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy Data - Big G</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f5f6fa;color:#111}
+header{background:#0b1e4b;color:#fff;padding:18px;display:flex;align-items:center;gap:15px}
+header a{color:#fff;text-decoration:none;font-size:24px}
+header h2{margin:0;font-size:20px}
+.container{padding:20px;max-width:500px;margin:auto}
+label{font-weight:bold;display:block;margin:20px 0 8px}
+input{width:100%;padding:16px;border:1px solid #ccc;border-radius:12px;font-size:18px;background:#fff}
+.networks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.networks button,.plans button{padding:15px 5px;border:1px solid #ddd;border-radius:12px;background:#fff;font-weight:bold}
+button.selected{border:2px solid #16a34a;background:#dcfce7}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plans small{display:block;color:#16a34a;margin-top:5px}
+#buy{width:100%;margin-top:30px;padding:16px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-size:17px;font-weight:bold}
+#msg{text-align:center;color:red;font-weight:bold}
+</style>
+</head>
+<body>
+<header><a href="index.html">←</a><h2>Buy Data</h2></header>
+<div class="container">
+<label>Phone Number</label>
+<input id="phone" type="tel" maxlength="11" placeholder="Enter phone number">
+<label>Select Network</label>
+<div class="networks">
+<button onclick="selectNet(this,'MTN')">MTN</button>
+<button onclick="selectNet(this,'Airtel')">Airtel</button>
+<button onclick="selectNet(this,'Glo')">Glo</button>
+<button onclick="selectNet(this,'9mobile')">9mobile</button>
+</div>
+<label>Select Data Plan</label>
+<div class="plans">
+<button onclick="selectPlan(this,'500MB',150)">500MB<small>₦150</small></button>
+<button onclick="selectPlan(this,'1GB',300)">1GB<small>₦300</small></button>
+<button onclick="selectPlan(this,'2GB',600)">2GB<small>₦600</small></button>
+<button onclick="selectPlan(this,'3GB',900)">3GB<small>₦900</small></button>
+<button onclick="selectPlan(this,'5GB',1500)">5GB<small>₦1,500</small></button>
+<button onclick="selectPlan(this,'10GB',3000)">10GB<small>₦3,000</small></button>
+</div>
+<p id="msg"></p>
+<button id="buy" onclick="buyData()">Buy Data</button>
+</div>
+<script>
+let network='',plan='',price=0;
+function selectNet(btn,name){network=name;document.querySelectorAll('.networks button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected')}
+function selectPlan(btn,name,amount){plan=name;price=amount;document.querySelectorAll('.plans button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected')}
+function buyData(){
+let phone=document.getElementById('phone').value.trim();
+let msg=document.getElementById('msg');
+if(phone.length!==11){msg.textContent='Enter correct 11-digit phone number';return}
+if(!network){msg.textContent='Select network';return}
+if(!plan){msg.textContent='Select data plan';return}
+msg.style.color='green';
+msg.textContent=network+' '+plan+' for '+phone+' - ₦'+price+' (API connection coming next)';
+}
+</script>
+</body>
+</html>
