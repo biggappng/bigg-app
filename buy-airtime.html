@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buy Airtime - Big G</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f7f8f5;color:#111;padding:20px 16px 40px}
+.top{display:flex;align-items:center;gap:16px}
+.top a{font-size:26px;color:#111;text-decoration:none}
+h2{margin:0}
+label{font-weight:bold;display:block;margin:24px 0 8px}
+input{width:100%;padding:16px;border:1px solid #ccc;border-radius:12px;font-size:18px;background:#fff}
+.networks,.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.networks button,.amounts button{padding:14px 4px;border:1px solid #ddd;border-radius:12px;background:#fff;font-weight:bold}
+button.selected{border:2px solid #046a38;background:#e6f5ec}
+#buy{width:100%;margin-top:24px;padding:16px;border:0;border-radius:12px;background:#046a38;color:#fff;font-size:17px;font-weight:bold}
+#msg{text-align:center;font-weight:bold}
+</style></head><body>
+<div class="top"><a href="login.html">←</a><h2>Buy Airtime</h2></div>
+<label>Phone Number</label>
+<input id="phone" type="tel" maxlength="11" placeholder="Enter phone number">
+<label>Select Network</label>
+<div class="networks">
+<button data-net="MTN">MTN</button>
+<button data-net="AIRTEL">Airtel</button>
+<button data-net="GLO">Glo</button>
+<button data-net="9MOBILE">9mobile</button>
+</div>
+<label>Amount (₦)</label>
+<input id="amount" type="number" placeholder="Enter amount">
+<div class="amounts" style="margin-top:10px">
+<button data-amt="100">₦100</button>
+<button data-amt="200">₦200</button>
+<button data-amt="500">₦500</button>
+<button data-amt="1000">₦1,000</button>
+</div>
+<p id="msg"></p>
+<button id="buy">Buy Airtime</button>
+<script>
+const API="https://biggdata-api.biggsupport.workers.dev";
+let network="MTN";
+function showNetwork(n){
+network=n;
+document.querySelectorAll(".networks button").forEach(b=>b.classList.toggle("selected",b.dataset.net===n));
+}
+document.querySelectorAll(".networks button").forEach(b=>b.onclick=()=>showNetwork(b.dataset.net));
+document.querySelectorAll(".amounts button").forEach(b=>b.onclick=()=>{
+document.getElementById("amount").value=b.dataset.amt;
+document.querySelectorAll(".amounts button").forEach(x=>x.classList.toggle("selected",x===b));
+});
+showNetwork("MTN");
+document.getElementById("buy").onclick=async()=>{
+const phone=document.getElementById("phone").value.trim();
+const amount=Number(document.getElementById("amount").value);
+const msg=document.getElementById("msg");
+const user=JSON.parse(localStorage.getItem("bigg_user")||"null");
+if(phone.length!==11){msg.style.color="red";msg.textContent="Enter correct 11-digit phone number";return}
+if(!amount||amount<50){msg.style.color="red";msg.textContent="Enter amount from ₦50 up";return}
+if(!user){location.href="index.html";return}
+msg.style.color="#111";msg.textContent="Processing...";
+const codes={MTN:1,AIRTEL:2,GLO:3,"9MOBILE":4};
+try{
+const r=await fetch(API+"/buy-airtime",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:user.email,network:codes[network],phone,amount})});
+const d=await r.json();
+if(d.success){user.balance=d.balance;localStorage.setItem("bigg_user",JSON.stringify(user));msg.style.color="green";msg.textContent="Success! Airtime sent to "+phone+". New balance: ₦"+d.balance}
+else{msg.style.color="red";msg.textContent="Failed: "+(d.error||"Unknown error")}
+}catch(e){msg.style.color="red";msg.textContent="Network error"}
+};
+</script></body></html>
