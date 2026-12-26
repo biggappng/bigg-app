@@ -120,22 +120,22 @@ const MELE_PLANS=[
 {id:611,network:"MTN",name:"1500GB",validity:"365 Days",price:223000,type:"GIFTING"}
 ];
 const plansBox=document.createElement("div");
-http://plansBox.style.cssText="padding:16px 0 10px";
-http://document.querySelector(".invite").before(plansBox);
+plansBox.style.cssText="padding:16px 0 10px";
+document.querySelector(".invite").before(plansBox);
 function showPlans(network){
-http://plansBox.innerHTML="<h2>"+network+" Data Plans</h2>"+
+plansBox.innerHTML="<h2>"+network+" Data Plans</h2>"+
 MELE_PLANS.filter(p=>p.network===network).map(p=>
 `<div onclick="selectPlan(${p.id})" style="background:#fff;border:1px solid #ddd;border-radius:12px;padding:14px;margin:10px 0">
 <b>${p.name}</b> - ₦${p.price.toLocaleString()}<br>
 <small>${p.validity} • ${p.type}</small></div>`).join("");
-http://plansBox.scrollIntoView({behavior:"smooth"});
+plansBox.scrollIntoView({behavior:"smooth"});
 }
 function selectPlan(id){
 const p=MELE_PLANS.find(x=>x.id===id);
 buyData(p.id,p.network+" "+p.name,p.price);
 }
 ["MTN","AIRTEL","GLO","9MOBILE"].forEach((n,i)=>{
-http://document.querySelectorAll(".networks .card")[i].onclick=()=>showPlans(n);
+document.querySelectorAll(".networks .card")[i].onclick=()=>showPlans(n);
 });
 async function buyData(id,name,price){
 const phone=prompt("Enter phone number for "+name);
@@ -150,7 +150,7 @@ if(!confirm("Buy "+name+" for "+phone+" at ₦"+price+"?")) return;
 alert("Processing...");
 try{
 const r=await fetch(API+"/buy-data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,network,plan:id,phone,amount:price})});
-const d=await http://r.json();
+const d=await r.json();
 if(d.success){alert("Success! Data sent to "+phone+"\nNew balance: ₦"+d.balance);if(user){user.balance=d.balance;localStorage.setItem("bigg_user",JSON.stringify(user));balance.textContent="₦"+Number(d.balance).toLocaleString(undefined,{minimumFractionDigits:2});}}
 else alert("Failed: "+(d.error||"Unknown error"));
 }catch(e){alert("Network error");}
