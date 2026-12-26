@@ -137,7 +137,12 @@ buyData(p.id,p.network+" "+p.name,p.price);
 ["MTN","AIRTEL","GLO","9MOBILE"].forEach((n,i)=>{
 document.querySelectorAll(".networks .card")[i].onclick=()=>showPlans(n);
 });document.querySelectorAll(".networks .card").forEach((c,i)=>c.onclick=()=>location.href="buy-data.html?network="+["MTN","AIRTEL","GLO","9MOBILE"][i]);
-document.querySelector(".services>div").onclick=()=>location.href="buy-data.html";document.querySelectorAll(".services>div")[1].onclick=()=>location.href="buy-airtime.html";
+document.querySelector(".services>div").onclick=()=>location.href="buy-data.html";document.querySelectorAll(".services>div")[1].onclick=()=>location.href="buy-airtime.html";let balEl=[...document.querySelectorAll("*")].filter(e=>e.children.length===0&&e.textContent.trim().startsWith("₦")).pop();
+let eyeEl=[...document.querySelectorAll("*")].find(e=>e.children.length===0&&e.textContent.includes("👁"));
+let balHidden=false,realBal="";
+if(eyeEl&&balEl){eyeEl.style.cursor="pointer";eyeEl.onclick=()=>{balHidden=!balHidden;if(balHidden){realBal=balEl.textContent;balEl.textContent="₦••••"}else{balEl.textContent=realBal}};}
+let addEl=[...document.querySelectorAll("*")].find(e=>e.children.length===0&&e.textContent.includes("Add Money"));
+if(addEl){addEl.style.cursor="pointer";addEl.onclick=()=>alert("Wallet funding coming soon. Paystack approval in progress.");}
 async function buyData(id,name,price){
 const phone=prompt("Enter phone number for "+name);
 if(!phone) return;
