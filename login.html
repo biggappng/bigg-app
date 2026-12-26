@@ -134,7 +134,7 @@ function showPlans(network){
 function selectPlan(id){
   const p=MELE_PLANS.find(x=>x.id===id);
   buyData(p.id, p.network+" "+p.name, p.price);}
-  }
+  
 ["MTN","AIRTEL","GLO","9MOBILE"].forEach((n,i)=>{
   document.querySelectorAll(".networks .card")[i].onclick=()=>showPlans(n);
 });
@@ -156,3 +156,4 @@ async function buyData(id,name,price){
     else alert("Failed: "+(d.error||"Unknown error"));
   }catch(e){ alert("Network error"); }
   }
+</script></body></html>
