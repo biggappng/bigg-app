@@ -43,7 +43,7 @@ h2{margin:26px 0 14px}.networks{display:grid;grid-template-columns:1fr 1fr;gap:1
 <p>Earn ₦50 for every friend who joins Big G App.</p><button>Invite Now ›</button></div>
 <div class="nav"><div><b>🏠<br>Home</b></div><div>🔄<br>Transactions</div><div>⚡<br>Quick</div><div>🎁<br>Rewards</div>
 <div id="planBox"></div>
-<script>
+<script>window.onerror=(m,s,l)=>alert(m+" line "+l)</script><script>
   alert("test2");window.onerror=e=>alert(e);
 const user=JSON.parse(localStorage.getItem("bigg_user")||"null");
 if(!user) location.href="index.html";
