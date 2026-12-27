@@ -39,7 +39,9 @@ let PLANS=[],network=new URLSearchParams(location.search).get("network")||"MTN",
 async function loadPlans(){
 const text=await (await fetch("login.html")).text();
 const code=text.split("const MELE_PLANS=")[1].split("];")[0]+"]";
-PLANS=Function("return "+code)();PLANS.forEach(p=>{if(p.id===604)p.price=780;p.price+=50;});
+PLANS=Function("return "+code)();
+const FIX={543:[546,130],604:[530,259],531:[531,518],539:[539,777],460:[529,1295],541:[591,2590],639:[571,265],628:[451,395],640:[454,530],642:[455,1325],643:[449,2650],596:[570,135],597:[587,260],598:[588,520],599:[589,780],600:[590,1300],601:[580,2600],629:[510,115],630:[595,210],632:[512,420],633:[513,630],635:[514,1050],636:[515,2100]};
+PLANS=PLANS.filter(p=>FIX[p.id]).map(p=>({...p,id:FIX[p.id][0],price:FIX[p.id][1]+50}));
 showNetwork(network);
 }
 function showNetwork(n){
