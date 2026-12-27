@@ -17,6 +17,7 @@ input{width:100%;padding:16px;margin:8px 0 16px;border:1px solid #ddd;border-rad
 .main{width:100%;padding:16px;border:0;border-radius:30px;background:#046a38;color:white;font-size:17px;font-weight:bold}
 #msg{text-align:center;margin-top:16px;color:#c00;font-weight:bold}
 .hide{display:none}
+#forgot{display:block;width:100%;margin-top:16px;padding:8px;border:0;background:transparent;color:#046a38;font-weight:bold;font-size:15px}
 </style></head><body>
 <div class="logo">👑 G Big G <span>APP</span></div>
 <p>Data, Airtime, TV and Electricity</p>
@@ -28,6 +29,7 @@ input{width:100%;padding:16px;margin:8px 0 16px;border:1px solid #ddd;border-rad
 <label>Email</label><input id="emailInput" type="email" placeholder="Email address">
 <label>Password</label><input id="passwordInput" type="password" placeholder="Password">
 <button class="main" id="btn" onclick="submitForm()">Login</button>
+<button id="forgot" onclick="forgotPassword()">Forgot Password?</button>
 <div id="msg"></div></div>
 <script>
 const D=String["fromCharCode"](46);
@@ -38,10 +40,17 @@ const $=id=>document["getElementById"](id);
 function show(m){mode=m;
 $("nameBox")["classList"]["toggle"]("hide",m=="login");
 $("phoneBox")["classList"]["toggle"]("hide",m=="login");
+$("forgot")["classList"]["toggle"]("hide",m!="login");
 $("loginTab")["classList"]["toggle"]("active",m=="login");
 $("regTab")["classList"]["toggle"]("active",m=="register");
 $("btn")["textContent"]=m=="login"?"Login":"Create Account";
 $("msg")["textContent"]="";}
+function forgotPassword(){
+const email=$("emailInput")["value"]["trim"]();
+if(!email){$("msg")["style"]["color"]="#c00";$("msg")["textContent"]="Type your account email first, then tap Forgot Password";return;}
+const text="Hello Big G Support, I forgot my password. My account email is "+email+". Please help me reset it.";
+window.open("https://wa.me/2349126572183?text="+encodeURIComponent(text));
+}
 async function submitForm(){
 $("msg")["style"]["color"]="#046a38";
 $("msg")["textContent"]="Please wait"; try{ const ref=new URLSearchParams(location["search"])["get"]("ref"); const r=await fetch(API+"/"+mode,{method:"POST",headers:{"Content-Type":"application/json"}, body:JSON["stringify"]({name:$("fullName")["value"]["trim"](),phone: $("phoneInput")["value"]["replace"](/\D/g,""),email:$("emailInput")["value"]["trim"](),password:$("passwordInput")["value"],ref:ref})});
