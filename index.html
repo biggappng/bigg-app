@@ -33,7 +33,7 @@ input{width:100%;padding:16px;margin:8px 0 16px;border:1px solid #ddd;border-rad
 const API="https://biggdata-api.biggsupport.workers.dev";
 let mode="login";
 const $=id=>document.getElementById(id);
-if(localStorage.getItem("bigg_user")) location.href="login.html";
+
 function show(m){mode=m;$("nameBox").classList.toggle("hide",m=="login");
 $("loginTab").classList.toggle("active",m=="login");$("regTab").classList.toggle("active",m=="register");
 $("btn").textContent=m=="login"?"Login":"Create Account";$("msg").textContent="";}
