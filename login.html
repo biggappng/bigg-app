@@ -139,6 +139,8 @@ buyData(p.id,p.network+" "+p.name,p.price);
 document.querySelectorAll(".networks .card")[i].onclick=()=>showPlans(n);
 });document.querySelectorAll(".networks .card").forEach((c,i)=>c.onclick=()=>location.href="buy-data.html?network="+["MTN","AIRTEL","GLO","9MOBILE"][i]);
 document.querySelector(".services>div").onclick=()=>location.href="buy-data.html";document.querySelectorAll(".services>div")[1].onclick=()=>location.href="buy-airtime.html";let balEl=[...document.querySelectorAll("*")].filter(e=>e.children.length===0&&e.textContent.trim().startsWith("₦")).pop();
+  document.querySelectorAll(".services>div")[2].onclick=()=>alert("TV payment coming soon 📺");
+document.querySelectorAll(".services>div")[3].onclick=()=>alert("Electricity payment coming soon ⚡");
 let eyeEl=[...document.querySelectorAll("*")].find(e=>e.children.length===0&&e.textContent.includes("👁"));
 let balHidden=false,realBal="";
 if(eyeEl&&balEl){eyeEl.style.cursor="pointer";eyeEl.onclick=()=>{balHidden=!balHidden;if(balHidden){realBal=balEl.textContent;balEl.textContent="₦••••"}else{balEl.textContent=realBal}};}
