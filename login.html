@@ -295,4 +295,23 @@ location.href="mailto:biggsupport@gmail.com?subject="+encodeURIComponent("Big G 
 }
 };
 document.body.appendChild(supportBtn);
+</script><script>
+let pinBtn=document.createElement("div");
+pinBtn.innerHTML="🔐 <b>Reset PIN</b><br><small>Forgot PIN? Reset with your password</small>";
+pinBtn.style.cssText="background:#fff;border-radius:18px;padding:18px;margin-top:16px;font-size:17px";
+pinBtn.onclick=async function(){
+let password=prompt("Enter your account password");
+if(!password)return;
+let pin=prompt("Enter new 4-digit PIN");
+if(!pin)return;
+let pin2=prompt("Enter new PIN again");
+if(pin!==pin2){alert("PIN no match, try again");return;}
+try{
+const r=await fetch(API+"/set-pin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:user.email,password:password,pin:pin})});
+const d=await r.json();
+if(d.success){user.hasPin=true;localStorage.setItem("bigg_user",JSON.stringify(user));alert("✅ PIN reset successful");}
+else alert("Failed: "+(d.error||"Try again"));
+}catch(e){alert("Network error");}
+};
+tBtn.after(pinBtn);
 </script></body></html>
