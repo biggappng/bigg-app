@@ -209,4 +209,28 @@ let navItems=document.querySelectorAll(".nav>div");
 navItems[1].onclick=showHistory;
 navItems[2].onclick=()=>document.querySelector(".services").scrollIntoView({behavior:"smooth"});
 navItems[3].onclick=()=>document.querySelector(".invite").scrollIntoView({behavior:"smooth"});
+</script><script>
+function showQuick(){
+histBox.style.display="block";
+histBox.innerHTML=`<h2>⚡ Quick Buy</h2>
+<div onclick="location.href='buy-data.html'" style="background:#fff;border-radius:16px;padding:22px;margin:14px 0;font-size:18px"><b>📶 Buy Data</b><br><small>MTN • Airtel • Glo • 9mobile</small></div>
+<div onclick="location.href='buy-airtime.html'" style="background:#fff;border-radius:16px;padding:22px;margin:14px 0;font-size:18px"><b>📱 Buy Airtime</b><br><small>Top up any network</small></div>
+<div onclick="alert('TV payment coming soon 📺')" style="background:#fff;border-radius:16px;padding:22px;margin:14px 0;font-size:18px"><b>📺 TV</b><br><small>DSTV • GOTV</small></div>
+<div onclick="alert('Electricity payment coming soon ⚡')" style="background:#fff;border-radius:16px;padding:22px;margin:14px 0;font-size:18px"><b>⚡ Electricity</b><br><small>Pay bills</small></div>
+<button onclick="histBox.style.display='none'" style="padding:12px 20px;border:0;border-radius:30px;background:#046a38;color:#fff;font-weight:bold">← Back</button>`;
+}
+function showRewards(){
+let link=location.href.replace("login.html","index.html");
+let text="Join Big G App for cheap Data & Airtime! "+link;
+histBox.style.display="block";
+histBox.innerHTML=`<h2>🎁 Rewards</h2>
+<div style="background:linear-gradient(135deg,#034d2e,#07824a);color:#fff;border-radius:20px;padding:24px;margin:16px 0">
+<h3>Invite a Friend,<br><span style="color:#f5b921;font-size:28px">Get ₦50</span></h3>
+<p>Earn ₦50 for every friend who joins Big G App.</p></div>
+<button onclick="window.open('https://wa.me/?text='+encodeURIComponent('${text}'))" style="width:100%;padding:16px;border:0;border-radius:30px;background:#25D366;color:#fff;font-size:16px;font-weight:bold;margin:8px 0">Share on WhatsApp</button>
+<button onclick="navigator.clipboard.writeText('${link}');alert('Link copied!')" style="width:100%;padding:16px;border:0;border-radius:30px;background:#f5b921;font-size:16px;font-weight:bold;margin:8px 0">Copy Invite Link</button>
+<button onclick="histBox.style.display='none'" style="padding:12px 20px;border:0;border-radius:30px;background:#046a38;color:#fff;font-weight:bold;margin-top:14px">← Back</button>`;
+}
+navItems[2].onclick=showQuick;
+navItems[3].onclick=showRewards;
 </script></body></html>
