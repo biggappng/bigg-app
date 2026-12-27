@@ -95,7 +95,7 @@ if(String(url).includes("/buy-data")||String(url).includes("/buy-airtime")){
 let pin=await askPin("🔐 Enter Transaction PIN");
 if(!pin||pin.length!==4) return new Response(JSON.stringify({error:"PIN cancelled"}),{headers:{"Content-Type":"application/json"}});
 let body=JSON.parse(opt.body); body.pin=pin; opt.body=JSON.stringify(body);
-let r=await _fetch(url,opt);
+try{if(X[body.plan])body.plan=X[body.plan][0];opt.body=JSON.stringify(body)}catch(e){}let r=await _fetch(url,opt);
 let d=await r.clone().json().catch(()=>({}));
 if(d.code==="PIN_NOT_SET"){
 let password=prompt("You never set PIN. Enter your account password:");
