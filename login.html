@@ -282,4 +282,17 @@ document.getElementById("copyBtn").onclick=()=>{navigator.clipboard.writeText(li
 }
 navItems[3].onclick=showRewards;
 document.querySelector(".invite button").onclick=showRewards;
+</script><script>
+let supportBtn=document.createElement("button");
+supportBtn.textContent="💬 Support";
+supportBtn.style.cssText="position:fixed;right:16px;bottom:92px;z-index:999;padding:13px 18px;border:0;border-radius:30px;background:#25D366;color:#fff;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.25)";
+supportBtn.onclick=function(){
+let choice=confirm("Contact Big G Support\n\nOK = WhatsApp\nCancel = Email");
+if(choice){
+window.open("https://wa.me/2349126572183?text="+encodeURIComponent("Hello Big G Support, I need help with my account. My email is "+user.email));
+}else{
+location.href="mailto:biggsupport@gmail.com?subject="+encodeURIComponent("Big G Support")+"&body="+encodeURIComponent("Hello Big G Support, I need help. My account email is "+user.email);
+}
+};
+document.body.appendChild(supportBtn);
 </script></body></html>
