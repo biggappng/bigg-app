@@ -233,4 +233,20 @@ histBox.innerHTML=`<h2>🎁 Rewards</h2>
 }
 navItems[2].onclick=showQuick;
 navItems[3].onclick=showRewards;
-</script><script>const tBtn=document.createElement("div");tBtn.innerHTML="💸 <b>Transfer</b><br><small>Send money to Big G user</small>";tBtn.style.cssText="background:#fff;border-radius:18px;padding:18px;margin-top:16px;font-size:17px";tBtn.onclick=()=>location.href="transfer.html";document.querySelector(".wallet").after(tBtn);</script><script>tBtn.onclick=()=>location.href="transfer.html?v=3";</script></body></html>
+</script><script>const tBtn=document.createElement("div");tBtn.innerHTML="💸 <b>Transfer</b><br><small>Send money to Big G user</small>";tBtn.style.cssText="background:#fff;border-radius:18px;padding:18px;margin-top:16px;font-size:17px";tBtn.onclick=()=>location.href="transfer.html";document.querySelector(".wallet").after(tBtn);</script><script>tBtn.onclick=()=>location.href="transfer.html?v=3";</script><script>
+navItems[1].onclick=async function(){
+histBox.style.display="block";
+histBox.innerHTML="<h2>🔄 Transactions</h2><p>Loading...</p>";
+try{
+const r=await fetch(API+"/transactions?email="+encodeURIComponent(user.email));
+const d=await r.json();let list=d.transactions||[];
+histBox.innerHTML="<h2>🔄 Transactions</h2>"+
+(list.length?list.map(t=>{
+let isTr=(t.kind&&t.kind.includes("transfer"))||t.type==="transfer";
+let isIn=t.direction==="in"||(t.kind&&t.kind.includes("in"))||t.kind==="fund";
+let label=isTr?(isIn?"💸 Transfer Received":"💸 Transfer Sent"):t.kind==="fund"?"💰 Wallet Funding":t.type==="data"?"📶 Data":"📱 Airtime";
+return `<div style="background:#fff;border-radius:14px;padding:16px;margin:12px 0"><b>${label}</b><span style="float:right;font-weight:bold;color:${isIn?"#046a38":"#c00"}">${isIn?"+":"-"}₦${Number(t.amount).toLocaleString()}</span><br><small>${t.phone||t.receiver||t.sender||""} ${t.status||""}<br>${t.created||""}</small></div>`}).join(""):"<p>No transaction yet.</p>")+
+"<button onclick='histBox.style.display=\"none\"' style='padding:12px 20px;border:0;border-radius:30px;background:#046a38;color:#fff;font-weight:bold;margin:16px 0'>← Back</button>";
+}catch(e){histBox.innerHTML="<h2>Transactions</h2><p>Network error.</p><button onclick='histBox.style.display=\"none\"'>← Back</button>";}
+};
+</script></body></html>
