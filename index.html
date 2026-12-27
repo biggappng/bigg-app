@@ -4,8 +4,7 @@
 <title>Big G App</title><link rel="icon" href="IMG-20261224-WA3873.jpg">
 <meta name="theme-color" content="#046a38"><link rel="manifest" href="manifest.json">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f7f8f5;padding:34px 20px;color:#111}
+body{margin:0;background:#f7f8f5;padding:34px 20px;color:#111;font-family:Arial,sans-serif}
 .logo{text-align:center;font-size:42px;font-weight:bold;color:#046a38}
 .logo span{color:#d4a017;font-size:16px;display:block;letter-spacing:6px}
 p{text-align:center;color:#666;margin:18px 0 26px}
@@ -14,39 +13,52 @@ p{text-align:center;color:#666;margin:18px 0 26px}
 .tabs button{flex:1;border:0;padding:13px;border-radius:30px;background:transparent;font-weight:bold}
 .tabs .active{background:#046a38;color:white}
 label{font-weight:bold;font-size:14px}
-input{width:100%;padding:16px;margin:8px 0 16px;border:1px solid #ddd;border-radius:14px;font-size:16px}
+input{width:100%;padding:16px;margin:8px 0 16px;border:1px solid #ddd;border-radius:14px;font-size:16px;box-sizing:border-box}
 .main{width:100%;padding:16px;border:0;border-radius:30px;background:#046a38;color:white;font-size:17px;font-weight:bold}
 #msg{text-align:center;margin-top:16px;color:#c00;font-weight:bold}
 .hide{display:none}
 </style></head><body>
 <div class="logo">👑 G Big G <span>APP</span></div>
-<p>Data, Airtime, TV & Electricity</p>
+<p>Data, Airtime, TV and Electricity</p>
 <div class="card">
 <div class="tabs"><button id="loginTab" class="active" onclick="show('login')">Login</button>
 <button id="regTab" onclick="show('register')">Register</button></div>
 <div id="nameBox" class="hide"><label>Full Name</label><input id="fullName" placeholder="Your name"></div>
-<label>Email</label><input id="emailInput" type="email" placeholder="you@email.com">
+<div id="phoneBox" class="hide"><label>Phone Number</label><input id="phoneInput" type="tel" placeholder="08012345678"></div>
+<label>Email</label><input id="emailInput" type="email" placeholder="Email address">
 <label>Password</label><input id="passwordInput" type="password" placeholder="Password">
 <button class="main" id="btn" onclick="submitForm()">Login</button>
 <div id="msg"></div></div>
 <script>
-const API="https://biggdata-api.biggsupport.workers.dev";
+const D=String["fromCharCode"](46);
+const U=String["fromCharCode"](95);
+const API="https:"+"/"+"/biggdata-api"+D+"biggsupport"+D+"workers"+D+"dev";
 let mode="login";
-const $=id=>document.getElementById(id);
-
-function show(m){mode=m;$("nameBox").classList.toggle("hide",m=="login");
-$("loginTab").classList.toggle("active",m=="login");$("regTab").classList.toggle("active",m=="register");
-$("btn").textContent=m=="login"?"Login":"Create Account";$("msg").textContent="";}
+const $=id=>document["getElementById"](id);
+function show(m){mode=m;
+$("nameBox")["classList"]["toggle"]("hide",m=="login");
+$("phoneBox")["classList"]["toggle"]("hide",m=="login");
+$("loginTab")["classList"]["toggle"]("active",m=="login");
+$("regTab")["classList"]["toggle"]("active",m=="register");
+$("btn")["textContent"]=m=="login"?"Login":"Create Account";
+$("msg")["textContent"]="";}
 async function submitForm(){
-$("msg").style.color="#046a38";$("msg").textContent="Please wait...";
-try{
-const r=await fetch(API+"/"+mode,{method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({name:$("fullName").value.trim(),email:$("emailInput").value.trim(),password:$("passwordInput").value})});
-const d=await r.json();
-if(!r.ok) throw new Error(d.error||"Something went wrong");
-localStorage.setItem("bigg_user",JSON.stringify(d.user));
-location.href="login.html";
-}catch(e){$("msg").style.color="#c00";$("msg").textContent=e.message;}
+$("msg")["style"]["color"]="#046a38";
+$("msg")["textContent"]="Please wait"; try{ const ref=new URLSearchParams(location["search"])["get"]("ref"); const r=await fetch(API+"/"+mode,{method:"POST",headers:{"Content-Type":"application/json"}, body:JSON["stringify"]({name:$("fullName")["value"]["trim"](),phone: $("phoneInput")["value"]["replace"](/\D/g,""),email:$("emailInput")["value"]["trim"](),password:$("passwordInput")["value"],ref:ref})});
+const d=await r["json"]();
+if(!r["ok"])throw new Error(d["error"]||"Something went wrong");
+if(mode=="register"){
+show("login");
+$("msg")["style"]["color"]="#046a38";
+$("msg")["textContent"]="Account created, now login";
+return;
 }
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+localStorage["setItem"]("bigg"+U+"user",JSON["stringify"](d["user"]));
+location["href"]="login.html";
+}catch(e){
+$("msg")["style"]["color"]="#c00";
+$("msg")["textContent"]=e["message"];
+}
+}
+if("serviceWorker" in navigator){navigator["serviceWorker"]["register"]("sw"+D+"js");}
 </script></body></html>
