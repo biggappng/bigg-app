@@ -39,7 +39,7 @@ let PLANS=[],network=new URLSearchParams(location.search).get("network")||"MTN",
 async function loadPlans(){
 const text=await (await fetch("login.html")).text();
 const code=text.split("const MELE_PLANS=")[1].split("];")[0]+"]";
-PLANS=Function("return "+code)();
+PLANS=Function("return "+code)();PLANS.forEach(p=>{if(p.id===604)p.price=780;p.price+=50;});
 showNetwork(network);
 }
 function showNetwork(n){
