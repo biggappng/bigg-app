@@ -41,7 +41,7 @@ const text=await (await fetch("login.html")).text();
 const code=text.split("const MELE_PLANS=")[1].split("];")[0]+"]";
 PLANS=Function("return "+code)();
 const FIX={543:[546,130],604:[530,259],531:[531,518],539:[539,777],460:[529,1295],541:[591,2590],639:[571,265],628:[451,395],640:[454,530],642:[455,1325],643:[449,2650],596:[570,135],597:[587,260],598:[588,520],599:[589,780],600:[590,1300],601:[580,2600],629:[510,115],630:[595,210],632:[512,420],633:[513,630],635:[514,1050],636:[515,2100]};
-PLANS=PLANS.filter(p=>p.price>0);
+PLANS=PLANS.filter(p=>p.price>0).map(p=>{let s=JSON.stringify(p).match(/([\d.]+)\s_(MB|GB)/i);let g=s?(s[2].toUpperCase()=='GB'?+s[1]:+s[1]/1000):1;return{...p,price:p.price+Math.max(20,Math.round(g/0.02))}});
 showNetwork(network);
 }
 function showNetwork(n){
