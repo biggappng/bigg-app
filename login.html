@@ -42,6 +42,7 @@ h2{margin:26px 0 14px}.networks{display:grid;grid-template-columns:1fr 1fr;gap:1
 <div class="invite"><h3>Invite a Friend,<br><span>Get ₦50</span></h3>
 <p>Earn ₦50 for every friend who joins Big G App.</p><button>Invite Now ›</button></div>
 <div class="nav"><div><b>🏠<br>Home</b></div><div>🔄<br>Transactions</div><div>⚡<br>Quick</div><div>🎁<br>Rewards</div><div onclick="signOut()">👤<br>Logout</div></div>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
 <script>
 const API="https://biggdata-api.biggsupport.workers.dev";
 const user=JSON.parse(localStorage.getItem("bigg_user")||"null");
@@ -142,7 +143,29 @@ let eyeEl=[...document.querySelectorAll("*")].find(e=>e.children.length===0&&e.t
 let balHidden=false,realBal="";
 if(eyeEl&&balEl){eyeEl.style.cursor="pointer";eyeEl.onclick=()=>{balHidden=!balHidden;if(balHidden){realBal=balEl.textContent;balEl.textContent="₦••••"}else{balEl.textContent=realBal}};}
 let addEl=[...document.querySelectorAll("*")].find(e=>e.children.length===0&&e.textContent.includes("Add Money"));
-if(addEl){addEl.style.cursor="pointer";addEl.onclick=()=>alert("Wallet funding coming soon. Paystack approval in progress.");}
+if(addEl){addEl.style.cursor="pointer";addEl.onclick=()=>alert("Wallet funding coming soon. Paystack approval in progress.");}if(addEl){addEl.onclick=()=>{
+let amount=Number(prompt("How much you wan add? Minimum ₦100"));
+if(!amount||amount<100){alert("Enter amount from ₦100");return}
+let handler=PaystackPop.setup({
+key:"pk_live_88a642222cc7ed1552b7262cc35e1a03d8bf47cd",
+email:user.email,
+amount:amount*100,
+currency:"NGN",
+ref:"BIGG-"+Date.now(),
+callback:function(r){verifyPayment(r.reference)},
+onClose:function(){alert("Payment cancelled")}
+});
+handler.openIframe();
+};}
+async function verifyPayment(reference){
+alert("Verifying payment, wait small...");
+try{
+const r=await fetch(API+"/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference,email:user.email})});
+const d=await r.json();
+if(d.success){user.balance=d.balance;localStorage.setItem("bigg_user",JSON.stringify(user));balance.textContent="₦"+Number(d.balance).toLocaleString(undefined,{minimumFractionDigits:2});alert("Wallet funded! New balance: ₦"+d.balance)}
+else alert("Verification failed: "+(d.error||"Contact support"));
+}catch(e){alert("Network error. No pay again, contact support.")}
+  }
 async function buyData(id,name,price){
 const phone=prompt("Enter phone number for "+name);
 if(!phone) return;
