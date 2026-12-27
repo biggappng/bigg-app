@@ -314,4 +314,23 @@ else alert("Failed: "+(d.error||"Try again"));
 }catch(e){alert("Network error");}
 };
 tBtn.after(pinBtn);
+</script><script>
+let passBtn=document.createElement("div");
+passBtn.innerHTML="🔑 <b>Change Password</b><br><small>Change your account password</small>";
+passBtn.style.cssText="background:#fff;border-radius:18px;padding:18px;margin-top:16px;font-size:17px";
+passBtn.onclick=async function(){
+let oldPassword=prompt("Enter current password");
+if(!oldPassword)return;
+let newPassword=prompt("Enter new password, at least 6 characters");
+if(!newPassword)return;
+let again=prompt("Enter new password again");
+if(newPassword!==again){alert("Password no match, try again");return;}
+try{
+const r=await fetch(API+"/change-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:user.email,oldPassword:oldPassword,newPassword:newPassword})});
+const d=await r.json();
+if(d.success)alert("✅ Password changed successful. Use new password next login.");
+else alert("Failed: "+(d.error||"Try again"));
+}catch(e){alert("Network error");}
+};
+pinBtn.after(passBtn);
 </script></body></html>
