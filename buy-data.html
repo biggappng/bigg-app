@@ -71,4 +71,44 @@ else{msg.style.color="red";msg.textContent="Failed: "+(d.error||"Unknown error")
 }catch(e){msg.style.color="red";msg.textContent="Network error"}
 };
 loadPlans();
+</script><script>
+const _fetch=window.fetch;
+function askPin(title){
+return new Promise(res=>{
+let box=document.createElement("div");
+box.style="position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px";
+box.innerHTML=`<div style="background:#fff;border-radius:20px;padding:24px;width:100%;max-width:340px;text-align:center">
+<h3>${title}</h3>
+<input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="width:100%;padding:16px;font-size:28px;text-align:center;letter-spacing:12px;border:1px solid #ccc;border-radius:12px">
+<button id="pinOk" style="width:100%;margin-top:16px;padding:15px;border:0;border-radius:30px;background:#046a38;color:#fff;font-weight:bold;font-size:16px">Confirm</button>
+<button id="pinCancel" style="width:100%;margin-top:10px;padding:12px;border:0;background:none;color:red;font-weight:bold">Cancel</button></div>`;
+document.body.appendChild(box);
+box.querySelector("#pinInput").focus();
+box.querySelector("#pinOk").onclick=()=>{let v=box.querySelector("#pinInput").value;box.remove();res(v)};
+box.querySelector("#pinCancel").onclick=()=>{box.remove();res(null)};
+});
+}
+window.fetch=async function(url,opt={}){
+if(String(url).includes("/buy-data")||String(url).includes("/buy-airtime")){
+let pin=await askPin("🔐 Enter Transaction PIN");
+if(!pin||pin.length!==4) return new Response(JSON.stringify({error:"PIN cancelled"}),{headers:{"Content-Type":"application/json"}});
+let body=JSON.parse(opt.body); body.pin=pin; opt.body=JSON.stringify(body);
+let r=await _fetch(url,opt);
+let d=await r.clone().json().catch(()=>({}));
+if(d.code==="PIN_NOT_SET"){
+let password=prompt("You never set PIN. Enter your account password:");
+if(!password) return r;
+let newPin=await askPin("Create 4-Digit PIN");
+if(!newPin||newPin.length!==4) return r;
+let s=await _fetch("https://biggdata-api.biggsupport.workers.dev/set-pin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:body.email,password,pin:newPin})});
+let sd=await s.json();
+if(!sd.success) return new Response(JSON.stringify({error:sd.error||"PIN setup failed"}),{headers:{"Content-Type":"application/json"}});
+alert("PIN created ✅");
+body.pin=newPin; opt.body=JSON.stringify(body);
+return _fetch(url,opt);
+}
+return r;
+}
+return _fetch(url,opt);
+};
 </script></body></html>
