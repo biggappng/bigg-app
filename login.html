@@ -368,4 +368,76 @@ passBtn.after(notifyBtn);
 refreshBalance();
 setInterval(refreshBalance,15000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshBalance();});
-</script></body></html>
+</script><script>
+// PAIRGATE BUTTONS: TV, ELECTRICITY, BETTING, EDUCATION
+const pgBox=document.createElement("div");
+pgBox.style.cssText="display:none;position:fixed;inset:0;background:#f7f8f5;z-index:100;padding:20px;overflow:auto";
+document.body.appendChild(pgBox);
+const pgPost=async(path,body)=>{const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});return r.json();};
+const pgGet=async path=>(await fetch(API+path)).json();
+const pgBack="<button onclick=\"pgBox.style.display='none'\" style='padding:12px 20px;border:0;border-radius:30px;background:#046a38;color:#fff;font-weight:bold;margin:16px 0'>← Back</button>";
+const pgCard=(t,s,fn)=>`<div onclick="${fn}" style="background:#fff;border-radius:14px;padding:16px;margin:12px 0"><b>${t}</b><br><small>${s}</small></div>`;
+const custName=d=>(d.data&&(d.data.customer_name||d.data.name))||d.customer_name||"";
+function pgDone(d,msg){if(d.success){if(d.balance!==undefined){user.balance=d.balance;localStorage.setItem("bigg_user",JSON.stringify(user));balance.textContent="₦"+Number(d.balance).toLocaleString(undefined,{minimumFractionDigits:2});}alert(msg+(d.status==="pending"?"\nToken/PIN go show for Transactions shortly.":""));pgBox.style.display="none";}else alert("Failed: "+(d.error||d.message||"Try again"));}
+async function showTV(){
+pgBox.style.display="block";
+pgBox.innerHTML="<h2>📺 TV Subscription</h2>"+["dstv","gotv","startimes"].map(p=>pgCard(p.toUpperCase(),"Tap to see plans",`tvPlans('${p}')`)).join("")+pgBack;}
+async function tvPlans(provider){
+pgBox.innerHTML="<h2>"+provider.toUpperCase()+" Plans</h2><p>Loading...</p>"+pgBack;
+const d=await pgGet("/tv-plans?provider="+provider);
+pgBox.innerHTML="<h2>"+provider.toUpperCase()+" Plans</h2>"+(d.plans||[]).map(p=>pgCard(p.name,"₦"+Number(p.price).toLocaleString(),`buyTV('${provider}','${p.plan_code}','${p.name.replace(/'/g,"")}','${p.price}')`)).join("")+pgBack;}
+async function buyTV(provider,plan_code,name,price){
+const smartcard=prompt("Enter smartcard/IUC number");if(!smartcard)return;
+alert("Verifying smartcard...");
+const v=await pgPost("/verify-tv",{provider,smartcard});
+const cn=custName(v);
+if(!cn&&!confirm("We no fit verify name. Continue?"))return;
+if(!confirm("Buy "+name+" ₦"+Number(price).toLocaleString()+"\nSmartcard: "+smartcard+(cn?"\nName: "+cn:"")))return;
+const pin=prompt("Enter your 4-digit PIN");if(!pin)return;
+alert("Processing...");
+pgDone(await pgPost("/buy-tv",{email:user.email,pin,provider,plan_code,smartcard}),"✅ TV subscription successful!");}
+async function showElectricity(){
+pgBox.style.display="block";pgBox.innerHTML="<h2>⚡ Electricity</h2><p>Loading discos...</p>"+pgBack;
+const d=await pgGet("/electricity-providers");
+pgBox.innerHTML="<h2>⚡ Electricity</h2>"+(d.providers||[]).map(p=>{const id=p.slug||p.id||p.provider_id;return pgCard(p.name||id,"Tap to pay",`buyElec('${id}','${(p.name||id).replace(/'/g,"")}')`)}).join("")+pgBack;}
+async function buyElec(disco,name){
+const meter=prompt(name+"\nEnter meter number");if(!meter)return;
+const meter_type=confirm("OK = Prepaid\nCancel = Postpaid")?"prepaid":"postpaid";
+alert("Verifying meter...");
+const v=await pgPost("/verify-meter",{disco,meter,meter_type}),cn=custName(v);
+if(!cn&&!confirm("We no fit verify name. Continue?"))return;
+const amount=Number(prompt((cn?"Name: "+cn+"\n":"")+"Enter amount, minimum ₦500\nService fee ₦100 go add"));if(!amount||amount<500)return alert("Minimum ₦500");
+if(!confirm("Pay ₦"+amount.toLocaleString()+" + ₦100 fee = ₦"+(amount+100).toLocaleString()+"\nMeter: "+meter))return;
+const pin=prompt("Enter your 4-digit PIN");if(!pin)return;
+alert("Processing...");
+pgDone(await pgPost("/buy-electricity",{email:user.email,pin,disco,meter,meter_type,amount}),"✅ Electricity payment successful!");}
+async function showBetting(){
+pgBox.style.display="block";pgBox.innerHTML="<h2>🎲 Betting</h2><p>Loading platforms...</p>"+pgBack;
+const d=await pgGet("/betting-providers");
+pgBox.innerHTML="<h2>🎲 Betting</h2>"+(d.providers||[]).map(p=>{const id=p.slug||p.id||p.provider_id;return pgCard(p.name||id,"Tap to fund",`buyBet('${id}','${(p.name||id).replace(/'/g,"")}')`)}).join("")+pgBack;}
+async function buyBet(platform,name){
+const customer_id=prompt(name+"\nEnter your betting customer ID");if(!customer_id)return;
+alert("Verifying ID...");
+const v=await pgPost("/verify-betting",{platform,customer_id}),cn=custName(v);
+if(!cn&&!confirm("We no fit verify name. Continue?"))return;
+const amount=Number(prompt((cn?"Name: "+cn+"\n":"")+"Enter amount, minimum ₦100\nService fee ₦50 go add"));if(!amount||amount<100)return alert("Minimum ₦100");
+if(!confirm("Fund "+name+" ₦"+amount.toLocaleString()+" + ₦50 fee\nID: "+customer_id))return;
+const pin=prompt("Enter your 4-digit PIN");if(!pin)return;
+alert("Processing...");
+pgDone(await pgPost("/fund-betting",{email:user.email,pin,platform,customer_id,amount,recipient_name:cn}),"✅ Betting wallet funded!");}
+async function showEducation(){
+pgBox.style.display="block";pgBox.innerHTML="<h2>🎓 Education PIN</h2><p>Loading...</p>"+pgBack;
+const d=await pgGet("/education-providers");
+pgBox.innerHTML="<h2>🎓 Education PIN</h2>"+(d.providers||[]).map(p=>pgCard(p.name,"₦"+Number(p.price).toLocaleString(),`buyEdu('${p.slug}','${p.name}','${p.price}')`)).join("")+pgBack;}
+async function buyEdu(type,name,price){
+if(!confirm("Buy "+name+" PIN for ₦"+Number(price).toLocaleString()+"?"))return;
+const pin=prompt("Enter your 4-digit PIN");if(!pin)return;
+alert("Processing...");
+pgDone(await pgPost("/buy-education",{email:user.email,pin,type}),"✅ "+name+" PIN purchase successful!");}
+document.querySelectorAll(".services>div")[2].onclick=showTV;
+document.querySelectorAll(".services>div")[3].onclick=showElectricity;
+const extra=document.createElement("div");
+extra.style.cssText="background:white;border-radius:22px;padding:20px 10px;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:8px";
+extra.innerHTML="<div onclick='showBetting()'><div class='icon'>🎲</div><b>Betting</b><br><small>Fund Wallet</small></div><div onclick='showEducation()'><div class='icon'>🎓</div><b>Education</b><br><small>WAEC • NECO • NABTEB</small></div>";
+document.querySelector(".services").after(extra);
+  </script></body></html>
