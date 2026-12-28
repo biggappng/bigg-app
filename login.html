@@ -467,4 +467,10 @@ if(!confirm("Fund "+name+" ₦"+amount.toLocaleString()+" + ₦"+fee+" fee = ₦
 const pin=prompt("Enter your 4-digit PIN");if(!pin)return;
 alert("Processing...");
 pgDone(await pgPost("/fund-betting",{email:user.email,pin,platform,customer_id,amount,recipient_name:cn}),"✅ Betting wallet funded!");}
+  </script><script>
+const wd=document.createElement("div");
+wd.style.cssText="background:white;border-radius:22px;padding:18px;margin-top:16px;text-align:center;cursor:pointer";
+wd.innerHTML="<div class='icon'>🏦</div><b>Withdraw to Bank</b><br><small>Coming Soon</small>";
+wd.onclick=()=>alert("🏦 Withdrawal to bank dey come soon!\n\nFor now you fit use your balance buy data, airtime, TV, light, betting and education PIN, or transfer to another Big G user.");
+document.querySelector(".services").parentElement.appendChild(wd);
   </script></body></html>
