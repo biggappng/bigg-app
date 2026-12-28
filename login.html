@@ -333,4 +333,39 @@ else alert("Failed: "+(d.error||"Try again"));
 }catch(e){alert("Network error");}
 };
 pinBtn.after(passBtn);
+</script><script>
+let lastBal=Number(user.balance||0),firstCheck=true;
+function moneyToast(msg){
+let t=document.createElement("div");
+t.textContent=msg;
+t.style.cssText="position:fixed;top:16px;left:16px;right:16px;z-index:9999;background:#046a38;color:#fff;padding:16px;border-radius:16px;font-weight:bold;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.3)";
+document.body.appendChild(t);
+setTimeout(()=>t.remove(),6000);
+if("Notification" in window&&Notification.permission==="granted")new Notification("Big G App",{body:msg});
+}
+async function refreshBalance(){
+try{
+const r=await fetch(API+"/balance?email="+encodeURIComponent(user.email));
+const d=await r.json();
+if(!d.success)return;
+let newBal=Number(d.balance||0);
+if(!firstCheck&&newBal>lastBal)moneyToast("💰 ₦"+(newBal-lastBal).toLocaleString()+" don enter your wallet! New balance: ₦"+newBal.toLocaleString());
+lastBal=newBal;firstCheck=false;
+user.balance=newBal;
+localStorage.setItem("bigg_user",JSON.stringify(user));
+if(!balHidden)balance.textContent="₦"+newBal.toLocaleString(undefined,{minimumFractionDigits:2});
+}catch(e){}
+}
+let notifyBtn=document.createElement("div");
+notifyBtn.innerHTML="🔔 <b>Turn On Money Notifications</b><br><small>Make we alert you when money enter</small>";
+notifyBtn.style.cssText="background:#fff;border-radius:18px;padding:18px;margin-top:16px;font-size:17px";
+notifyBtn.onclick=async()=>{
+if(!("Notification" in window)){alert("This browser no support notification");return;}
+let p=await Notification.requestPermission();
+alert(p==="granted"?"✅ Notifications on":"Notification no allow. Check browser settings");
+};
+passBtn.after(notifyBtn);
+refreshBalance();
+setInterval(refreshBalance,15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshBalance();});
 </script></body></html>
