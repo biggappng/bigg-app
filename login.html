@@ -473,4 +473,19 @@ wd.style.cssText="background:white;border-radius:22px;padding:18px;margin-top:16
 wd.innerHTML="<div class='icon'>🏦</div><b>Withdraw to Bank</b><br><small>Coming Soon</small>";
 wd.onclick=()=>alert("🏦 Withdrawal to bank dey come soon!\n\nFor now you fit use your balance buy data, airtime, TV, light, betting and education PIN, or transfer to another Big G user.");
 extra.after(wd);
+  </script><script>
+let setBtn=document.createElement("div");
+setBtn.innerHTML="⚙️ <b>Settings</b><br><small>Dark Mode / Light Mode</small>";
+setBtn.style.cssText="background:#fff;border-radius:18px;padding:18px;margin-top:16px;font-size:17px";
+function applyMode(dark){
+document.body.style.filter=dark?"invert(1) hue-rotate(180deg)":"";
+localStorage.setItem("bigg_dark",dark?"1":"0");
+}
+applyMode(localStorage.getItem("bigg_dark")==="1");
+setBtn.onclick=()=>{
+let dark=localStorage.getItem("bigg_dark")!=="1";
+applyMode(dark);
+alert(dark?"🌙 Dark Mode on":"☀️ Light Mode on");
+};
+wd.after(setBtn);
   </script></body></html>
