@@ -440,4 +440,31 @@ const extra=document.createElement("div");
 extra.style.cssText="background:white;border-radius:22px;padding:20px 10px;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:8px";
 extra.innerHTML="<div onclick='showBetting()'><div class='icon'>🎲</div><b>Betting</b><br><small>Fund Wallet</small></div><div onclick='showEducation()'><div class='icon'>🎓</div><b>Education</b><br><small>WAEC • NECO • NABTEB</small></div>";
 document.querySelector(".services").after(extra);
+  </script><script>
+// TIER FEES DISPLAY
+const elecFee=a=>a>=10000?300:a>=5000?200:a>=2000?150:100;
+const betFee=a=>a>=10000?150:a>=5000?100:a>=1000?80:50;
+async function buyElec(disco,name){
+const meter=prompt(name+"\nEnter meter number");if(!meter)return;
+const meter_type=confirm("OK = Prepaid\nCancel = Postpaid")?"prepaid":"postpaid";
+alert("Verifying meter...");
+const v=await pgPost("/verify-meter",{disco,meter,meter_type}),cn=custName(v);
+if(!cn&&!confirm("We no fit verify name. Continue?"))return;
+const amount=Number(prompt((cn?"Name: "+cn+"\n":"")+"Enter amount, minimum ₦500"));if(!amount||amount<500)return alert("Minimum ₦500");
+const fee=elecFee(amount);
+if(!confirm("Pay ₦"+amount.toLocaleString()+" + ₦"+fee+" fee = ₦"+(amount+fee).toLocaleString()+"\nMeter: "+meter))return;
+const pin=prompt("Enter your 4-digit PIN");if(!pin)return;
+alert("Processing...");
+pgDone(await pgPost("/buy-electricity",{email:user.email,pin,disco,meter,meter_type,amount}),"✅ Electricity payment successful!");}
+async function buyBet(platform,name){
+const customer_id=prompt(name+"\nEnter your betting customer ID");if(!customer_id)return;
+alert("Verifying ID...");
+const v=await pgPost("/verify-betting",{platform,customer_id}),cn=custName(v);
+if(!cn&&!confirm("We no fit verify name. Continue?"))return;
+const amount=Number(prompt((cn?"Name: "+cn+"\n":"")+"Enter amount, minimum ₦100"));if(!amount||amount<100)return alert("Minimum ₦100");
+const fee=betFee(amount);
+if(!confirm("Fund "+name+" ₦"+amount.toLocaleString()+" + ₦"+fee+" fee = ₦"+(amount+fee).toLocaleString()+"\nID: "+customer_id))return;
+const pin=prompt("Enter your 4-digit PIN");if(!pin)return;
+alert("Processing...");
+pgDone(await pgPost("/fund-betting",{email:user.email,pin,platform,customer_id,amount,recipient_name:cn}),"✅ Betting wallet funded!");}
   </script></body></html>
