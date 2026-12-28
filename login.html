@@ -475,8 +475,8 @@ wd.onclick=()=>alert("🏦 Withdrawal to bank dey come soon!\n\nFor now you fit 
 extra.after(wd);
   </script><script>
 let setBtn=document.createElement("div");
-setBtn.innerHTML="⚙️ <b>Settings</b><br><small>Dark Mode / Light Mode</small>";
-setBtn.style.cssText="background:#fff;border-radius:18px;padding:18px;margin-top:16px;font-size:17px";
+setBtn.innerHTML="⚙️";
+setBtn.style.cssText="font-size:24px;cursor:pointer";
 function applyMode(dark){
 document.body.style.filter=dark?"invert(1) hue-rotate(180deg)":"";
 localStorage.setItem("bigg_dark",dark?"1":"0");
@@ -487,5 +487,5 @@ let dark=localStorage.getItem("bigg_dark")!=="1";
 applyMode(dark);
 alert(dark?"🌙 Dark Mode on":"☀️ Light Mode on");
 };
-wd.after(setBtn);
+document.querySelector(".top").appendChild(setBtn);
   </script></body></html>
