@@ -49,6 +49,8 @@ const user=JSON.parse(localStorage.getItem("bigg_user")||"null");
 if(!user)location.assign("index.html");
 else{userName.textContent=user.name;balance.textContent="₦"+Number(user.balance||0).toLocaleString(undefined,{minimumFractionDigits:2});}
 function signOut(){localStorage.removeItem("bigg_user");location.href="index.html";}
+  document.body.insertAdjacentHTML("beforeend",`<button onclick="dotMenu.style.display=dotMenu.style.display=='block'?'none':'block'" style="position:fixed;top:8px;right:12px;z-index:999;background:none;border:0;color:#fff;font-size:28px">⋮</button><div id="dotMenu" style="display:none;position:fixed;top:48px;right:12px;z-index:999;background:#fff;color:#111;border-radius:12px;padding:8px;box-shadow:0 4px 20px #0006;min-width:190px"><button onclick="alert('Name: '+user.name+'\\nEmail: '+user.email)" style="display:block;width:100%;text-align:left;padding:12px;border:0;background:none">⚙️ Settings</button><button onclick="setPhone()" style="display:block;width:100%;text-align:left;padding:12px;border:0;background:none">📱 Set Phone Number</button><button onclick="signOut()" style="display:block;width:100%;text-align:left;padding:12px;border:0;background:none">🚪 Logout</button></div>`);
+async function setPhone(){let phone=prompt("Enter your phone number");if(!phone)return;let pin=prompt("Enter your transaction PIN");if(!pin)return;let r=await fetch(API+"/set-phone",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:user.email,phone,pin})});let d=await r.json();alert(d.message||d.error||"Done");}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 const MELE_PLANS=[
 {id:629,network:"9MOBILE",name:"500MB",validity:"30 Days",price:250,type:"CORPORATE GIFTING"},
