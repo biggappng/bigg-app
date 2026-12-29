@@ -55,11 +55,23 @@ $("loginTab")["classList"]["toggle"]("active",m=="login");
 $("regTab")["classList"]["toggle"]("active",m=="register");
 $("btn")["textContent"]=m=="login"?"Login":"Create Account";
 $("msg")["textContent"]="";}
-function forgotPassword(){
-const email=$("emailInput")["value"]["trim"]();
-if(!email){$("msg")["style"]["color"]="#c00";$("msg")["textContent"]="Type your account email first, then tap Forgot Password";return;}
-const text="Hello Big G Support, I forgot my password. My account email is "+email+". Please help me reset it.";
-window.open("https://wa.me/2349126572183?text="+encodeURIComponent(text));
+async function forgotPassword(){
+const email=$("emailInput").value.trim();
+if(!email){$("msg").style.color="#c0392b";$("msg").textContent="Enter your account email first, then tap Forgot password.";return;}
+const phone=prompt("🤖 Big G Reset Bot\nEnter phone number on your account:");
+if(!phone)return;
+const pin=prompt("Enter your 4-digit PIN:");
+if(!pin)return;
+const newPassword=prompt("Enter new password (at least 6 characters):");
+if(!newPassword)return;
+$("msg").style.color="#555";$("msg").textContent="🤖 Checking...";
+try{
+const r=await fetch(API+"/reset-password-bot",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,phone,pin,newPassword})});
+const d=await r.json();
+$("msg").style.color=d.success?"#0a7a42":"#c0392b";
+$("msg").textContent="🤖 "+(d.reply||d.error||"Something went wrong");
+if(d.success)$("passwordInput").value="";
+}catch(e){$("msg").style.color="#c0392b";$("msg").textContent="🤖 Network error, try again.";}
 }
 async function submitForm(){
 $("msg")["style"]["color"]="#046a38";
