@@ -108,30 +108,32 @@ document.querySelectorAll(".services>div")[3].onclick=()=>alert("Electricity pay
 let eyeEl=[...document.querySelectorAll("*")].find(e=>e.children.length===0&&e.textContent.includes("👁"));
 let balHidden=false,realBal="";
 if(eyeEl&&balEl){eyeEl.style.cursor="pointer";eyeEl.onclick=()=>{balHidden=!balHidden;if(balHidden){realBal=balEl.textContent;balEl.textContent="₦••••"}else{balEl.textContent=realBal}};}
-let addEl=[...document.querySelectorAll("*")].find(e=>e.children.length===0&&e.textContent.includes("Add Money"));
-if(addEl){addEl.style.cursor="pointer";addEl.onclick=()=>alert("Wallet funding coming soon. Paystack approval in progress.");}if(addEl){addEl.onclick=()=>{
+if(addEl){addEl.onclick=()=>{
 let amount=Number(prompt("How much you wan add? Minimum ₦100"));
 if(!amount||amount<100){alert("Enter amount from ₦100");return}
+let ref="BIGG-"+Date.now();
+localStorage.setItem("bigg_pending_payment",JSON.stringify({reference:ref,email:user.email,amount}));
 let handler=PaystackPop.setup({
 key:"pk_live_88a642222cc7ed1552b7262cc35e1a03d8bf47cd",
 email:user.email,
 amount:amount*100,
 currency:"NGN",
-ref:"BIGG-"+Date.now(),
+ref:ref,
 callback:function(r){verifyPayment(r.reference)},
-onClose:function(){alert("Payment cancelled")}
+onClose:function(){setTimeout(()=>verifyPayment(ref,true),3000)}
 });
 handler.openIframe();
 };}
-async function verifyPayment(reference){
-alert("Verifying payment, wait small...");
+async function verifyPayment(reference,silent){
+if(!silent)alert("Verifying payment, wait small...");
 try{
 const r=await fetch(API+"/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference,email:user.email})});
 const d=await r.json();
-if(d.success){user.balance=d.balance;localStorage.setItem("bigg_user",JSON.stringify(user));balance.textContent="₦"+Number(d.balance).toLocaleString(undefined,{minimumFractionDigits:2});alert("Wallet funded! New balance: ₦"+d.balance)}
-else alert("Verification failed: "+(d.error||"Contact support"));
-}catch(e){alert("Network error. No pay again, contact support.")}
-  }
+if(d.success){localStorage.removeItem("bigg_pending_payment");user.balance=d.balance;localStorage.setItem("bigg_user",JSON.stringify(user));balance.textContent="₦"+Number(d.balance).toLocaleString(undefined,{minimumFractionDigits:2});alert("Wallet funded! New balance: ₦"+d.balance)}
+else if(!silent)alert("Verification failed: "+(d.error||"Contact support"));
+}catch(e){if(!silent)alert("Network error. No pay again, contact support.")}
+}
+setTimeout(()=>{let p=JSON.parse(localStorage.getItem("bigg_pending_payment")||"null");if(p&&p.reference)verifyPayment(p.reference,true)},2000);
 async function buyData(id,name,price){
 const phone=prompt("Enter phone number for "+name);
 if(!phone) return;
