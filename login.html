@@ -488,4 +488,30 @@ applyMode(dark);
 alert(dark?"🌙 Dark Mode on":"☀️ Light Mode on");
 };
 document.querySelector(".top").appendChild(setBtn);
-  </script></body></html>
+  const sbBtn=document.createElement("button");sbBtn.textContent="💬 Support Bot";sbBtn.style.cssText="position:fixed;right:15px;bottom:85px;z-index:9999;background:#008000;color:white;border:0;border-radius:25px;padding:13px 18px;font-weight:bold;box-shadow:0 3px 12px #0005";
+const sbBox=document.createElement("div");sbBox.style.cssText="display:none;position:fixed;inset:0;z-index:10000;background:#0008;padding:15px;overflow:auto";
+sbBox.innerHTML=`<div style="background:white;max-width:480px;margin:20px auto;border-radius:18px;padding:20px;color:#111">
+<h2>🤖 Big G Support Bot</h2><p>Data/airtime no enter? Answer these questions, I go verify with Mele immediately.</p>
+<label>Your name</label><input id="sbName" style="width:100%;padding:12px;margin:5px 0 12px">
+<label>Phone number recharged</label><input id="sbPhone" type="tel" style="width:100%;padding:12px;margin:5px 0 12px">
+<label>Network</label><select id="sbNetwork" style="width:100%;padding:12px;margin:5px 0 12px"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
+<label>Amount (NGN)</label><input id="sbAmount" type="number" style="width:100%;padding:12px;margin:5px 0 12px">
+<label>Date of transaction</label><input id="sbDate" type="date" style="width:100%;padding:12px;margin:5px 0 12px">
+<label>Time of transaction</label><input id="sbTime" type="time" style="width:100%;padding:12px;margin:5px 0 12px">
+<label>Reference (optional)</label><input id="sbRef" style="width:100%;padding:12px;margin:5px 0 12px">
+<label>Screenshot (optional)</label><input id="sbShot" type="file" accept="image/*" style="width:100%;padding:12px;margin:5px 0 12px">
+<label>Explain problem</label><textarea id="sbMsg" style="width:100%;padding:12px;margin:5px 0 12px"></textarea>
+<div id="sbReply" style="background:#eef7ee;padding:12px;border-radius:10px;margin-bottom:12px">Hello 👋 Fill the form and press Check Transaction.</div>
+<button id="sbSend" style="width:100%;padding:14px;background:#008000;color:white;border:0;border-radius:10px;font-weight:bold">Check Transaction</button>
+<button id="sbClose" style="width:100%;padding:14px;margin-top:10px;border:0;border-radius:10px">Close</button></div>`;
+document.body.append(sbBtn,sbBox);
+sbBtn.onclick=()=>sbBox.style.display="block";
+document.getElementById("sbClose").onclick=()=>sbBox.style.display="none";
+document.getElementById("sbSend").onclick=async()=>{
+const reply=document.getElementById("sbReply");reply.textContent="⏳ Checking Mele, please wait...";
+let screenshot="";const file=document.getElementById("sbShot").files[0];
+if(file){screenshot=await new Promise(done=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,800/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);done(c.toDataURL("image/jpeg",.7))};img.src=URL.createObjectURL(file)});}
+try{const d=await pgPost("/support-bot",{email,name:document.getElementById("sbName").value,phone:document.getElementById("sbPhone").value,network:document.getElementById("sbNetwork").value,amount:document.getElementById("sbAmount").value,date:document.getElementById("sbDate").value,time:document.getElementById("sbTime").value,reference:document.getElementById("sbRef").value,screenshot,message:document.getElementById("sbMsg").value});
+reply.textContent=d.reply||d.error||"Something went wrong. Try again.";
+if(d.balance!==undefined&&document.getElementById("balance"))document.getElementById("balance").textContent="₦"+Number(d.balance).toLocaleString();
+}catch(e){reply.textContent="Network error. Please try again.";}};</script></body></html>
