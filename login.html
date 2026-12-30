@@ -480,4 +480,47 @@ if(file){screenshot=await new Promise(done=>{const img=new Image();img.onload=()
 try{const d=await pgPost("/support-bot",{email,name:document.getElementById("sbName").value,phone:document.getElementById("sbPhone").value,network:document.getElementById("sbNetwork").value,amount:document.getElementById("sbAmount").value,date:document.getElementById("sbDate").value,time:document.getElementById("sbTime").value,reference:document.getElementById("sbRef").value,screenshot,message:document.getElementById("sbMsg").value});
 reply.textContent=d.reply||d.error||"Something went wrong. Try again.";
 if(d.balance!==undefined&&document.getElementById("balance"))document.getElementById("balance").textContent="₦"+Number(d.balance).toLocaleString();
-}catch(e){reply.textContent="Network error. Please try again.";}};</script></body></html>
+}catch(e){reply.textContent="Network error. Please try again.";}};</script><script>
+let lastReceipt="";
+function savePDF(t){let w=window.open("","_blank");w.document.write("<pre style='font-family:Arial;font-size:18px;padding:20px'>"+t+"</pre>");w.document.close();w.print()}
+function showReceipt(title,rows,date){
+let ref="BG"+Date.now();
+let text="BIGG APP RECEIPT\n"+title+"\n-----------------\n"+rows.map(r=>r[0]+": "+r[1]).join("\n")+"\nReference: "+ref+"\nDate: "+date;
+lastReceipt=text;
+let old=document.getElementById("receiptBox");if(old)old.remove();
+let d=document.createElement("div");d.id="receiptBox";
+d.style="position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px";
+d.innerHTML=`<div style="background:#fff;border-radius:16px;padding:20px;width:100%;max-width:360px;font-family:Arial;color:#111">
+<div style="text-align:center;font-size:42px">✅</div>
+<h3 style="text-align:center;margin:5px">${title}</h3>
+${rows.map(r=>`<p style="display:flex;justify-content:space-between;gap:10px"><span>${r[0]}</span><b style="text-align:right">${r[1]}</b></p>`).join("")}
+<p style="display:flex;justify-content:space-between"><span>Reference</span><b>${ref}</b></p>
+<p style="display:flex;justify-content:space-between"><span>Date</span><b>${date}</b></p>
+<button onclick="navigator.share?navigator.share({text:lastReceipt}):alert(lastReceipt)" style="width:100%;padding:13px;margin-top:10px;background:#087f3f;color:#fff;border:0;border-radius:10px">Share Receipt</button>
+<button onclick="savePDF(lastReceipt)" style="width:100%;padding:13px;margin-top:8px;background:#eee;border:0;border-radius:10px">Save as PDF</button>
+<button onclick="document.getElementById('receiptBox').remove()" style="width:100%;padding:13px;margin-top:8px;background:#fff;border:0">Close</button>
+</div>`;
+document.body.appendChild(d);
+}
+document.addEventListener("click",function(e){
+if(e.target.closest("#receiptBox"))return;
+let el=e.target;
+for(let i=0;i<6&&el;i++,el=el.parentElement){
+let t=(el.innerText||"").trim();
+let date=t.match(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/);
+let amt=t.match(/-?₦[\d,]+(\.\d+)?/);
+if(date&&amt&&/(success|failed)/i.test(t)&&t.length<220){
+let lines=t.split("\n").map(x=>x.trim()).filter(Boolean);
+let title=lines[0].replace(/-?₦[\d,]+(\.\d+)?/,"").trim();
+let detail=(lines[1]||"").replace(/(success|failed)/i,"").trim();
+let status=/failed/i.test(t)?"Failed":"Successful";
+showReceipt(title+" Receipt",[
+["Amount",amt[0].replace("-","")],
+["Receiver / Number",detail],
+["Status",status]
+],date[0]);
+break;
+}
+}
+});
+</script></body></html>
