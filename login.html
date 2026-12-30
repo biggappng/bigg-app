@@ -108,7 +108,7 @@ document.querySelectorAll(".services>div")[3].onclick=()=>alert("Electricity pay
 let eyeEl=[...document.querySelectorAll("*")].find(e=>e.children.length===0&&e.textContent.includes("👁"));
 let balHidden=false,realBal="";
 if(eyeEl&&balEl){eyeEl.style.cursor="pointer";eyeEl.onclick=()=>{balHidden=!balHidden;if(balHidden){realBal=balEl.textContent;balEl.textContent="₦••••"}else{balEl.textContent=realBal}};}
-let addEl=[...document.querySelectorAll("*")].find(e=>e.children.length===0&&e.textContent.includes("Add Money"));
+let addEl=[...document.querySelectorAll("button,a,div,span")].filter(e=>/add money/i.test(e.textContent)).sort((a,b)=>a.textContent.length-b.textContent.length)[0];
 if(addEl){addEl.style.cursor="pointer";addEl.onclick=()=>{
 let amount=Number(prompt("How much you wan add? Minimum ₦100"));
 if(!amount||amount<100){alert("Enter amount from ₦100");return}
