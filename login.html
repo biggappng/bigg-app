@@ -579,4 +579,30 @@ break;
 }
 }
 });
+</script><script>
+let setBox=document.createElement('div');
+setBox.style='display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99999;padding:20px;box-sizing:border-box';
+setBox.innerHTML='<div style="background:#f5f5f5;border-radius:16px;padding:16px;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">⚙️ Settings</h3><button id="closeSet" style="border:0;background:#ddd;border-radius:50%;width:32px;height:32px">✕</button></div><div id="setItems"></div></div>';
+document.body.appendChild(setBox);
+
+let setBtn=document.createElement('button');
+setBtn.innerText='⚙️ Settings';
+setBtn.style='position:fixed;right:16px;bottom:90px;z-index:99998;background:#00b14f;color:#fff;border:0;padding:12px 16px;border-radius:30px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.25)';
+document.body.appendChild(setBtn);
+setBtn.onclick=()=>setBox.style.display='block';
+document.getElementById('closeSet').onclick=()=>setBox.style.display='none';
+setBox.onclick=e=>{if(e.target===setBox)setBox.style.display='none'};
+
+function collectSettings(){
+  let names=['Transfer','Reset PIN','Change Password','Money Notifications'];
+  [...document.body.children].forEach(el=>{
+    let t=el.innerText||'';
+    if(names.some(n=>t.includes(n)) && t.length<120 && el!==setBox){
+      el.style.margin='12px 0';
+      document.getElementById('setItems').appendChild(el);
+    }
+  });
+}
+collectSettings();
+setInterval(collectSettings,1000);
 </script></body></html>
