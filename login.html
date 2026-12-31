@@ -515,7 +515,7 @@ let amt=t.match(/-?₦[\d,]+(\.\d+)?/);
 if(date&&amt&&/(success|failed)/i.test(t)&&t.length<220){
 let lines=t.split("\n").map(x=>x.trim()).filter(Boolean);
 let title=lines[0].replace(/-?₦[\d,]+(\.\d+)?/,"").trim();
-let detail=(lines[1]||"").replace(/(success|failed)/i,"").trim();
+let detail=(lines[2]||"").replace(/(success|failed)/i,"").trim();
 let status=/failed/i.test(t)?"Failed":"Successful";
 showReceipt(title+" Receipt",[
 ["Amount",amt[0].replace("-","")],
