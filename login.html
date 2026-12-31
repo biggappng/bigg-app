@@ -53,7 +53,7 @@ function signOut(){localStorage.removeItem("bigg_user");location.href="index.htm
 async function setPhone(){let phone=prompt("Enter your phone number");if(!phone)return;let pin=prompt("Enter your transaction PIN");if(!pin)return;let r=await fetch(API+"/set-phone",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:user.email,phone,pin})});let d=await r.json();alert(d.message||d.error||"Done");}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 const MELE_PLANS=[
-{id:543,network:"MTN",name:"500MB",validity:"7 Days",price:370,type:"SME"},
+{id:543,network:"MTN",name:"500MB",validity:"7 Days",price:400,type:"SME"},
 {id:530,network:"MTN",name:"1GB",validity:"7 Days",price:479,type:"SME"},
 {id:531,network:"MTN",name:"2GB",validity:"7 Days",price:980,type:"SME"},
 {id:539,network:"MTN",name:"3GB",validity:"7 Days",price:1519,type:"SME"},
@@ -62,7 +62,7 @@ const MELE_PLANS=[
 {id:607,network:"MTN",name:"HOT 5GB",validity:"2 Days",price:1500,type:"Gifting"},
 {id:569,network:"MTN",name:"11GB",validity:"7 Days",price:3940,type:"Gifting"},
 {id:617,network:"MTN",name:"20GB",validity:"30 Days",price:8000,type:"Gifting"},
-{id:637,network:"AIRTEL",name:"300MB",validity:"7 Days",price:252,type:"SME"},
+{id:637,network:"AIRTEL",name:"300MB",validity:"7 Days",price:300,type:"SME"},
 {id:638,network:"AIRTEL",name:"500MB",validity:"7 Days",price:400,type:"SME"},
 {id:652,network:"AIRTEL",name:"1GB",validity:"30 Days",price:540,type:"SME"},
 {id:653,network:"AIRTEL",name:"2GB",validity:"30 Days",price:1080,type:"SME"},
