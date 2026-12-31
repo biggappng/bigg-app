@@ -480,7 +480,7 @@ document.getElementById("sbSend").onclick=async()=>{
 const reply=document.getElementById("sbReply");reply.textContent="⏳ Checking Mele, please wait...";
 let screenshot="";const file=document.getElementById("sbShot").files[0];
 if(file){screenshot=await new Promise(done=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,800/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);done(c.toDataURL("image/jpeg",.7))};img.src=URL.createObjectURL(file)});}
-try{const d=await pgPost("/support-bot",{email,name:document.getElementById("sbName").value,phone:document.getElementById("sbPhone").value,network:document.getElementById("sbNetwork").value,amount:document.getElementById("sbAmount").value,date:document.getElementById("sbDate").value,time:document.getElementById("sbTime").value,reference:document.getElementById("sbRef").value,screenshot,message:document.getElementById("sbMsg").value});
+try{const d=await pgPost("/support-bot",{email:user.email,name:document.getElementById("sbName").value,phone:document.getElementById("sbPhone").value,network:document.getElementById("sbNetwork").value,amount:document.getElementById("sbAmount").value,date:document.getElementById("sbDate").value,time:document.getElementById("sbTime").value,reference:document.getElementById("sbRef").value,screenshot,message:document.getElementById("sbMsg").value});
 reply.textContent=d.reply||d.error||"Something went wrong. Try again.";
 if(d.balance!==undefined&&document.getElementById("balance"))document.getElementById("balance").textContent="₦"+Number(d.balance).toLocaleString();
 }catch(e){reply.textContent="Error: "+e.message;}};</script><script>
