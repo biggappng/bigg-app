@@ -483,7 +483,7 @@ if(file){screenshot=await new Promise(done=>{const img=new Image();img.onload=()
 try{const d=await pgPost("/support-bot",{email,name:document.getElementById("sbName").value,phone:document.getElementById("sbPhone").value,network:document.getElementById("sbNetwork").value,amount:document.getElementById("sbAmount").value,date:document.getElementById("sbDate").value,time:document.getElementById("sbTime").value,reference:document.getElementById("sbRef").value,screenshot,message:document.getElementById("sbMsg").value});
 reply.textContent=d.reply||d.error||"Something went wrong. Try again.";
 if(d.balance!==undefined&&document.getElementById("balance"))document.getElementById("balance").textContent="₦"+Number(d.balance).toLocaleString();
-}catch(e){reply.textContent="Network error. Please try again.";}};</script><script>
+}catch(e){reply.textContent="Error: "+e.message;}};</script><script>
 let lastReceipt="";
 function savePDF(t){let w=window.open("","_blank");w.document.write("<pre style='font-family:Arial;font-size:18px;padding:20px'>"+t+"</pre>");w.document.close();w.print()}
 function showReceipt(title,rows,date){
