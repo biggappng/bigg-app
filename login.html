@@ -181,7 +181,7 @@ onClose:function(){setTimeout(()=>verifyPayment(ref,true),3000)}
 handler.openIframe();
 };}
 async function verifyPayment(reference,silent){
-if(!silent)alert("Verifying payment, wait small...");
+
 try{
 const r=await fetch(API+"/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference,email:user.email})});
 const d=await r.json();
@@ -189,7 +189,7 @@ if(d.success){localStorage.removeItem("bigg_pending_payment");user.balance=d.bal
 else if(!silent)alert("Verification failed: "+(d.error||"Contact support"));
 }catch(e){if(!silent)alert("Network error. No pay again, contact support.")}
 }
-setTimeout(()=>{let q=new URLSearchParams(location.search).get("recover");let p=JSON.parse(localStorage.getItem("bigg_pending_payment")||"null");let ref=q||(p&&p.reference);if(ref)verifyPayment(ref,false)},2000);
+setTimeout(()=>{let q=new URLSearchParams(location.search).get("recover");let p=JSON.parse(localStorage.getItem("bigg_pending_payment")||"null");let ref=q||(p&&p.reference);if(ref)verifyPayment(ref, true)},2000);
 async function buyData(id,name,price){
 const phone=prompt("Enter phone number for "+name);
 if(!phone) return;
