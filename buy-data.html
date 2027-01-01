@@ -37,7 +37,7 @@ input{width:100%;padding:16px;border:1px solid #ccc;border-radius:12px;font-size
 const API="https://biggdata-api.biggsupport.workers.dev";
 let PLANS=[],network=new URLSearchParams(location.search).get("network")||"MTN",selected=null;
 async function loadPlans(){
-const text=await (await fetch("login.html?v=20261229")).text();
+const text=await (await fetch("login.html?v=20270101")).text();
 const code=text.split("const MELE_PLANS=")[1].split("];")[0]+"]";
 PLANS=Function("return "+code)().filter(p=>p.price>0);
 showNetwork(network);
