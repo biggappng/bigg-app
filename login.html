@@ -455,8 +455,8 @@ if(!confirm("Buy "+name+" PIN for ₦"+Number(price).toLocaleString()+"?"))retur
 const pin=prompt("Enter your 4-digit PIN");if(!pin)return;
 alert("Processing...");
 pgDone(await pgPost("/buy-education",{email:user.email,pin,type}),"✅ "+name+" PIN purchase successful!");}
-document.querySelectorAll(".services>div")[2].onclick=showTV;
-document.querySelectorAll(".services>div")[3].onclick=showElectricity;
+document.querySelectorAll(".services>div")[3].onclick=showTV;
+document.querySelectorAll(".services>div")[4].onclick=showElectricity;
 const extra=document.createElement("div");
 extra.style.cssText="background:white;border-radius:22px;padding:20px 10px;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:8px";
 extra.innerHTML="<div onclick='showBetting()'><div class='icon'>🎲</div><b>Betting</b><br><small>Fund Wallet</small></div><div onclick='showEducation()'><div class='icon'>🎓</div><b>Education</b><br><small>WAEC • NECO • NABTEB</small></div>";
